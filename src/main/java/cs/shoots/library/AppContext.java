@@ -65,6 +65,10 @@ public class AppContext {
         return controllers.get(name.toLowerCase());
     }
 
-    public void close() {
+    public void close() throws SQLException {
+        for (AppController controller : controllers.values()) {
+            controller.onClose();
+        }
+        appDatabase.close();
     }
 }

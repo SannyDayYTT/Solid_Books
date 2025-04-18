@@ -24,7 +24,11 @@ public class Main {
             mainFrame.addWindowListener(new WindowAdapter() {
                 @Override
                 public void windowClosing(WindowEvent e) {
-                    appContext.close();
+                    try {
+                        appContext.close();
+                    } catch (SQLException ex) {
+                        System.out.println("Unable to free resources!");
+                    }
                     System.out.println("Application closed.");
                 }
             });
