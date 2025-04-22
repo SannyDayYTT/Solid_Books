@@ -6,3 +6,4 @@ database:
   database: course_project
   # ehe this shouldn't be there right?
   # Secrets shouldn't be pushed to the repo, but this allowed because u are my homies!!!
+  # GULP THE CREDS ARE LEAKED
