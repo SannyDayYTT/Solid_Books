@@ -20,7 +20,7 @@ public class Main {
             // Initialize the main frame
             final JFrame mainFrame = new MainFrame();
 
-            // Set the default close operation to exit the application
+           // Set the default close operation to exit the application
             mainFrame.addWindowListener(new WindowAdapter() {
                 @Override
                 public void windowClosing(WindowEvent e) {
@@ -33,10 +33,10 @@ public class Main {
                 }
             });
 
-            // Set the main frame to be visible
+           // Set the main frame to be visible
             mainFrame.setVisible(true);
         } catch (IOException e) {
-            // Handle any IO exceptions that occur during config initialization
+         //   Handle any IO exceptions that occur during config initialization
             System.err.println("Error initializing application: " + e.getMessage());
             e.printStackTrace();
         } catch (SQLException e) {

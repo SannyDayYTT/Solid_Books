@@ -1,7 +1,9 @@
 package cs.shoots.library.ui.panels;
 
 //swing components import
+import java.awt.*;
 import javax.swing.*;
+import javax.swing.border.LineBorder;
 
 //extending JPanel because it's a panel
 public class LoginPanel extends JPanel{
@@ -16,18 +18,18 @@ public class LoginPanel extends JPanel{
     //constructor
     public LoginPanel(){
         
-        //setting the panel size
-        setSize(267, 600);
+        setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+        setBorder(LineBorder.createBlackLineBorder());
         
         //initializing the components and getting the icon needed from the resources
         sampleUserIcon = new ImageIcon(getClass().getClassLoader().getResource("userIcon.png"));
         userImageLabel = new JLabel(sampleUserIcon);
         
-        usernameLabel = new JLabel("Username ");
-        usernameField = new JTextField(100);
+        usernameLabel = new JLabel("Username", 0);
+        usernameField = new JTextField(15);
         
-        passwordLabel = new JLabel("Password ");
-        passwordField = new JPasswordField(100);
+        passwordLabel = new JLabel("Password", 0);
+        passwordField = new JPasswordField(15);
         
         loginButton = new JButton("Login");
         
