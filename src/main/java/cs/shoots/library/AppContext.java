@@ -72,6 +72,10 @@ public class AppContext {
         return appFrame;
     }
 
-    public void close() {
+    public void close() throws SQLException {
+        for (AppController controller : controllers.values()) {
+            controller.onClose();
+        }
+        appDatabase.close();
     }
 }
