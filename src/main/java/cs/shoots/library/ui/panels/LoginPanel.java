@@ -10,7 +10,7 @@ public class LoginPanel extends JPanel {
     // Variables declaration - do not modify                     
     private final JButton loginButton;
     private final JButton registerButton;
-    private final JLabel jLabel1;
+    private final JLabel questionLabel;
     private final JPasswordField passwordField;
     private final JLabel passwordLabel;
     private final JLabel userIconLabel;
@@ -26,7 +26,7 @@ public class LoginPanel extends JPanel {
         passwordLabel = new JLabel();
         passwordField = new JPasswordField();
         loginButton = new JButton();
-        jLabel1 = new JLabel();
+        questionLabel = new JLabel();
         registerButton = new JButton();
 
         setBorder(LineBorder.createBlackLineBorder());
@@ -60,8 +60,8 @@ public class LoginPanel extends JPanel {
             }
         });
 
-        jLabel1.setText("You Don't Have an Account?");
-        jLabel1.setAlignmentY(0.0F);
+        questionLabel.setText("You Don't Have an Account?");
+        questionLabel.setAlignmentY(0.0F);
 
         registerButton.setBackground(new Color(242, 242, 242));
         registerButton.setFont(new Font("Segoe UI This", 0, 14)); // NOI18N
@@ -70,7 +70,6 @@ public class LoginPanel extends JPanel {
         registerButton.setAlignmentY(0.0F);
         registerButton.setBorderPainted(false);
         registerButton.setFocusable(false);
-        registerButton.setPreferredSize(new Dimension(80, 26));
         registerButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent evt) {
                 registerButtonActionPerformed(evt);
@@ -106,7 +105,7 @@ public class LoginPanel extends JPanel {
                                 .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 114, GroupLayout.PREFERRED_SIZE)))
                         .addGap(45, 45, 45))
                     .addGroup(GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(jLabel1)
+                        .addComponent(questionLabel)
                         .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(registerButton, GroupLayout.PREFERRED_SIZE, 78, GroupLayout.PREFERRED_SIZE)
                         .addGap(72, 72, 72))))
@@ -128,7 +127,7 @@ public class LoginPanel extends JPanel {
                 .addComponent(loginButton)
                 .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 100, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel1)
+                    .addComponent(questionLabel)
                     .addComponent(registerButton, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
                 .addContainerGap())
         );
