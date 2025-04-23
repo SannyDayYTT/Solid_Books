@@ -5,6 +5,7 @@ import cs.shoots.library.controllers.AppController;
 import cs.shoots.library.controllers.ContributorsController;
 import cs.shoots.library.controllers.MainController;
 import cs.shoots.library.databases.AppDatabase;
+import cs.shoots.library.utils.AppFrame;
 
 import java.io.IOException;
 import java.sql.SQLException;
@@ -19,6 +20,8 @@ public class AppContext {
 
     // Application database
     private final AppDatabase appDatabase = new AppDatabase(this);
+
+    private AppFrame appFrame;
 
     // ALl the controllers
 
@@ -63,6 +66,10 @@ public class AppContext {
 
     public AppController getController(String name) {
         return controllers.get(name.toLowerCase());
+    }
+
+    public AppFrame getFrame() {
+        return appFrame;
     }
 
     public void close() {
