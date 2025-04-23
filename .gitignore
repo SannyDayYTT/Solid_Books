@@ -133,3 +133,7 @@ fabric.properties
 .idea/
 .idea/**
 .idea/libraries/**
+
+config.yaml
+src/main/java/cs/shoots/library/ui/panels/LoginPanelTesting.java
+src/main/java/cs/shoots/library/ui/panels/LoginPanelTesting.form

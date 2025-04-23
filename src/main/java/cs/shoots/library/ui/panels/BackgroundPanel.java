@@ -1,17 +1,19 @@
 package cs.shoots.library.ui.panels;
 
 import javax.swing.*;
-import java.awt.FlowLayout;
 import javax.swing.border.LineBorder;
 
 public class BackgroundPanel extends JPanel{
     
+    final private JLabel backgroundPicture;
+    
     public BackgroundPanel(){
         
-        setSize(200,600);
-        setLayout(new FlowLayout(FlowLayout.CENTER));
         setBorder(LineBorder.createBlackLineBorder());
         
+        backgroundPicture = new JLabel(new ImageIcon(getClass().getResource("/loginAndRegisterPageBackground.jpg")));
+        
+        add(backgroundPicture);
         add(new LoginPanel());
         
     }

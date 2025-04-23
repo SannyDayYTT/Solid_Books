@@ -5,6 +5,7 @@ import cs.shoots.library.ui.panels.BackgroundPanel;
 
 import cs.shoots.library.utils.AppFrame;
 import cs.shoots.library.utils.PanelBuilder;
+
 import javax.swing.*;
 import java.awt.*;
 import java.util.Map;
@@ -26,7 +27,7 @@ public class MainFrame extends JFrame implements AppFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         // Set the size of the main frame
-        setSize(1067, 600);
+        setSize(800, 600);
 
         // Set the location of the main frame to the center of the screen
         setLocationRelativeTo(null);
