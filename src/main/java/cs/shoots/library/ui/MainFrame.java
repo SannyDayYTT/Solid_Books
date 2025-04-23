@@ -1,13 +1,20 @@
 package cs.shoots.library.ui;
 
 import cs.shoots.library.ui.panels.ContributorsPanel;
+import cs.shoots.library.utils.AppFrame;
+import cs.shoots.library.utils.PanelBuilder;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.Map;
 
-public class MainFrame extends JFrame {
+public class MainFrame extends JFrame implements AppFrame {
 
     private JPanel currentPanel;
+
+    private final Map<String, PanelBuilder> panels = Map.of(
+            "contributors", ContributorsPanel::new
+    );
 
     public MainFrame() throws HeadlessException {
         // Set the title of the main frame
@@ -24,13 +31,16 @@ public class MainFrame extends JFrame {
 
 
         // Set the screen to contributors panel
-        showPanel(new ContributorsPanel());
+        switchPanel("contributors");
     }
 
+    @Override
+    public <T extends JPanel> T getCurrentPanel() {
+        //noinspection unchecked
+        return (T) currentPanel;
+    }
 
-    // TODO make this accessible from anywhere to show any panel
-
-    public void showPanel(JPanel panel) {
+    private void showPanel(JPanel panel) {
         if (currentPanel != null) {
             remove(currentPanel);
         }
@@ -40,4 +50,12 @@ public class MainFrame extends JFrame {
         repaint();
     }
 
+    @Override
+    public void switchPanel(String panel) {
+        final PanelBuilder newPanel = panels.get(panel);
+        if (newPanel == null) {
+            throw new IllegalArgumentException("Panel not found: " + panel);
+        }
+        showPanel(newPanel.build());
+    }
 }

@@ -1,0 +1,27 @@
+package cs.shoots.library.utils;
+
+import javax.swing.*;
+
+public interface AppFrame {
+
+    void switchPanel(String panel);
+
+    <T extends JPanel> T getCurrentPanel();
+
+    default void showError(String message) {
+        JOptionPane.showMessageDialog(null, message, "Error", JOptionPane.ERROR_MESSAGE);
+    }
+
+    default void showInfo(String message) {
+        JOptionPane.showMessageDialog(null, message, "Information", JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    default void showWarning(String message) {
+        JOptionPane.showMessageDialog(null, message, "Warning", JOptionPane.WARNING_MESSAGE);
+    }
+
+    default void showSuccess(String message) {
+        JOptionPane.showMessageDialog(null, message, "Success", JOptionPane.INFORMATION_MESSAGE);
+    }
+
+}
