@@ -4,9 +4,13 @@ import javax.swing.*;
 
 public interface AppFrame {
 
+    int getWidth();
+
+    int getHeight();
+
     void switchPanel(String panel);
 
-    <T extends JPanel> T getCurrentPanel();
+    <T extends AppPanel> T getCurrentPanel();
 
     default void showError(String message) {
         JOptionPane.showMessageDialog(null, message, "Error", JOptionPane.ERROR_MESSAGE);

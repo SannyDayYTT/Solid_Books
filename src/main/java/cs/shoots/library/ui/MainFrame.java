@@ -1,7 +1,10 @@
 package cs.shoots.library.ui;
 
+import cs.shoots.library.AppContext;
 import cs.shoots.library.ui.panels.ContributorsPanel;
+import cs.shoots.library.ui.panels.HomePanel;
 import cs.shoots.library.utils.AppFrame;
+import cs.shoots.library.utils.AppPanel;
 import cs.shoots.library.utils.PanelBuilder;
 
 import javax.swing.*;
@@ -10,13 +13,13 @@ import java.util.Map;
 
 public class MainFrame extends JFrame implements AppFrame {
 
-    private JPanel currentPanel;
-
     private final Map<String, PanelBuilder> panels = Map.of(
-            "contributors", ContributorsPanel::new
+            "contributors", ContributorsPanel::new,
+            "home", HomePanel::new
     );
+    private AppPanel currentPanel;
 
-    public MainFrame() throws HeadlessException {
+    public MainFrame(AppContext context) throws HeadlessException {
         // Set the title of the main frame
         setTitle("Library Management System");
 
@@ -29,21 +32,25 @@ public class MainFrame extends JFrame implements AppFrame {
         // Set the location of the main frame to the center of the screen
         setLocationRelativeTo(null);
 
+        context.setFrame(this);
 
         // Set the screen to contributors panel
-        switchPanel("contributors");
+        switchPanel("home");
     }
 
     @Override
-    public <T extends JPanel> T getCurrentPanel() {
+    public <T extends AppPanel> T getCurrentPanel() {
         //noinspection unchecked
         return (T) currentPanel;
     }
 
-    private void showPanel(JPanel panel) {
+    private void showPanel(AppPanel panel) {
+        final AppContext context = AppContext.getContext();
         if (currentPanel != null) {
+            currentPanel.onDestroy(context);
             remove(currentPanel);
         }
+        panel.onCreate(context);
         currentPanel = panel;
         add(currentPanel, BorderLayout.CENTER);
         revalidate();

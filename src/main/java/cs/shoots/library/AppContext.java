@@ -30,9 +30,6 @@ public class AppContext {
             "contributors", new ContributorsController(this)
     );
 
-    private AppContext() {
-    }
-
     public static AppContext getContext() {
         return context;
     }
@@ -49,11 +46,6 @@ public class AppContext {
         appDatabase.loadDatabase();
 
         System.out.println("Database initialized successfully.");
-
-        // Initialize the application
-        // Load configuration
-        // Initialize services
-        // Start the main application loop
     }
 
     public AppConfig getConfig() {
@@ -70,6 +62,10 @@ public class AppContext {
 
     public AppFrame getFrame() {
         return appFrame;
+    }
+
+    public void setFrame(AppFrame appFrame) {
+        this.appFrame = appFrame;
     }
 
     public void close() throws SQLException {
