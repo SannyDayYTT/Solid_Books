@@ -68,6 +68,13 @@ public class AppContext {
         this.appFrame = appFrame;
     }
 
+    public void switchPanel(String panel) {
+        if (appFrame == null) {
+            throw new IllegalStateException("App frame is not set.");
+        }
+        appFrame.switchPanel(panel);
+    }
+
     public void close() throws SQLException {
         for (AppController controller : controllers.values()) {
             controller.onClose();

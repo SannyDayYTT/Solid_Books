@@ -13,8 +13,8 @@ public class HomePanel extends DividedPanel {
     public void onCreate(AppContext context) {
         setNavigationPanel(new HomeAppBar());
         setAppBar(new AppBar());
-        setLeftPanel(new HomeLeftPanel());
-        setRightPanel(new HomeRightPanel());
+        addDividedElement(new HomeLeftPanel(), 10);
+        addDividedElement(new HomeRightPanel(), 10);
         super.onCreate(context);
     }
 }
