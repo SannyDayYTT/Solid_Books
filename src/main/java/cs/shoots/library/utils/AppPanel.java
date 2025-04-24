@@ -4,8 +4,11 @@ import cs.shoots.library.AppContext;
 import cs.shoots.library.controllers.AppController;
 
 import javax.swing.*;
+import java.awt.*;
 
 public abstract class AppPanel extends JPanel {
+
+    private Image backgroundImage;
 
     public void onCreate(AppContext context) {
     }
@@ -23,5 +26,18 @@ public abstract class AppPanel extends JPanel {
         return AppContext.getContext();
     }
 
+    public Image getBackgroundImage() {
+        return backgroundImage;
+    }
 
+    public void setBackgroundImage(Image image) {
+        this.backgroundImage = image;
+    }
+
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        if (backgroundImage != null)
+            g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), null);
+    }
 }
