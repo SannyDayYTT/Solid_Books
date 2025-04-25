@@ -1,24 +1,27 @@
 package cs.shoots.library.ui.panels;
-import cs.shoots.library.AppContext;
 //import cs.shoots.library.controllers.AdminController;
 
+import cs.shoots.library.AppContext;
+import cs.shoots.library.utils.AppPanel;
+
 import javax.swing.*;
-import java.awt.*;
-import java.util.List;
 
 
-public class AdminPanel extends JPanel
+public class AdminPanel extends AppPanel
 {
 	
-	public AdminPanel()
+	@Override
+	public void onCreate(AppContext context)
 	{
 		final JButton updateBooks, addSections, checkInventory,
 				addBooks, removeSection, checkSales, removeBooks,
 				searchBooks, generateReport;
 
+		// TODO: Figure out how to separate within the groups
+		final JSeparator line = new JSeparator();
+
 		//final AppContext context = AppContext.getContext(); 
 		final GroupLayout layout = new GroupLayout(this);
-		this.setLayout(layout);
 		
 		// Define button texts
 		updateBooks    = new JButton("Update Books");
@@ -35,40 +38,48 @@ public class AdminPanel extends JPanel
 		layout.setAutoCreateGaps(true);
 		layout.setAutoCreateContainerGaps(true);
 		
-		GroupLayout.SequentialGroup vGroup = layout.createSequentialGroup();
-		GroupLayout.ParallelGroup hGroup = layout.createParallelGroup();
+		GroupLayout.ParallelGroup vGroup = layout.createParallelGroup();
+		GroupLayout.SequentialGroup hGroup = layout.createSequentialGroup();
 
-		hGroup.addGroup( layout.createParallelGroup().
-							addComponent(updateBooks).
-							addComponent(addSections).
-							addComponent(checkInventory));
+		// TODO: Parallel Groups fail to accept Alignment value
+		hGroup.addGroup( layout.createSequentialGroup()
+							.addGroup(layout.createParallelGroup()
+								.addComponent(updateBooks)
+								.addComponent(addBooks)
+								.addComponent(removeBooks)
+							)
+							.addGroup(layout.createParallelGroup()
+								.addComponent(addSections)
+								.addComponent(removeSection)
+								.addComponent(searchBooks)
+							)
+							.addGroup(layout.createParallelGroup()
+								.addComponent(checkInventory)
+								.addComponent(checkSales)
+								.addComponent(generateReport)
+							));
 		
-		hGroup.addGroup( layout.createParallelGroup().
-							addComponent(addBooks).
-							addComponent(removeSection).
-							addComponent(checkSales));
+		vGroup.addGroup( layout.createParallelGroup()
+						.addGroup(layout.createSequentialGroup()
+							.addComponent(updateBooks)
+							.addComponent(addBooks)
+							.addComponent(removeBooks)
+						)
+						.addGroup(layout.createSequentialGroup()
+							.addComponent(addSections)
+							.addComponent(removeSection)
+							.addComponent(searchBooks)
+						)
+						.addGroup(layout.createSequentialGroup()
+							.addComponent(checkInventory)
+							.addComponent(checkSales)
+							.addComponent(generateReport)
+						));
 		
-		hGroup.addGroup( layout.createParallelGroup().
-							addComponent(removeBooks).
-							addComponent(searchBooks).
-							addComponent(generateReport));
 		layout.setHorizontalGroup(hGroup);
-		
-		vGroup.addGroup( layout.createParallelGroup(GroupLayout.Alignment.BASELINE).
-							addComponent(updateBooks).
-							addComponent(addBooks).
-							addComponent(removeBooks));
-
-		vGroup.addGroup( layout.createParallelGroup(GroupLayout.Alignment.BASELINE).
-							addComponent(addSections).
-							addComponent(removeSection).
-							addComponent(searchBooks));
-		
-		vGroup.addGroup( layout.createParallelGroup(GroupLayout.Alignment.BASELINE).
-							addComponent(checkInventory).
-							addComponent(checkSales).
-							addComponent(generateReport));
-		
 		layout.setVerticalGroup(vGroup);
+		this.setLayout(layout);
+		
+		super.onCreate(context);
 	}
 }
