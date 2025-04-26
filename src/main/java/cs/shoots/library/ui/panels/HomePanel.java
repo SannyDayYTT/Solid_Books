@@ -11,9 +11,8 @@ public class HomePanel extends DividedPanel {
 
     @Override
     public void onCreate(AppContext context) {
-        setNavigationPanel(new HomeAppBar());
-        setAppBar(new AppBar());
-        addEmptyDividedElement(5);
+        setNavigationPanel(new AppBar());
+        setAppBar(new HomeAppBar());
         addDividedElement(new HomeLeftPanel(), 10);
         addDividedElement(new HomeRightPanel(), 10);
         super.onCreate(context);

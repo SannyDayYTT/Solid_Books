@@ -6,8 +6,6 @@ import java.awt.*;
 public class HomeLeftPanel extends JPanel {
 
     public HomeLeftPanel() {
-//        setPreferredSize(new Dimension(-1, Integer.MAX_VALUE));
-
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         add(new JLabel("Saleh thank you"));
         setBackground(Color.ORANGE);
