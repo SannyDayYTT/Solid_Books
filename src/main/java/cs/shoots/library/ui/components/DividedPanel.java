@@ -52,18 +52,17 @@ public class DividedPanel extends AppPanel {
                 splitPanel.add(dividedElement.panel, constraint);
                 constraint.gridx++;
             }
-
+            splitPanel.setOpaque(false);
             horizontalParallel.addComponent(splitPanel, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE);
             verticalSequential.addComponent(splitPanel, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE);
         }
 
         layout.setHorizontalGroup(horizontalParallel);
         layout.setVerticalGroup(verticalSequential);
-
         setLayout(layout);
     }
 
-    public void addDividedElement(JComponent panel, double ratio) {
+    public void addDividedElement(Component panel, double ratio) {
         if (ratio <= 0) {
             throw new IllegalArgumentException("Ratio must be greater than 0");
         }
@@ -75,7 +74,9 @@ public class DividedPanel extends AppPanel {
         if (ratio <= 0) {
             throw new IllegalArgumentException("Ratio must be greater than 0");
         }
-        dividedElements.add(new DividedElement(new JPanel(), ratio));
+        Component glue = Box.createGlue();
+        glue.setPreferredSize(new Dimension(Short.MAX_VALUE, 1));
+        dividedElements.add(new DividedElement(glue, ratio));
         totalRatio += ratio;
     }
 
@@ -95,6 +96,6 @@ public class DividedPanel extends AppPanel {
         this.navigationPanelHeight = navigationPanelHeight;
     }
 
-    record DividedElement(JComponent panel, double ratio) {
+    record DividedElement(Component panel, double ratio) {
     }
 }
