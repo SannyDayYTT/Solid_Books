@@ -2,6 +2,7 @@ package cs.shoots.library.ui.components.admin;
 
 import java.awt.*;
 import javax.swing.*;
+import javax.swing.border.MatteBorder;
 
 
 public class AdminControlPanel extends JPanel {
@@ -12,10 +13,10 @@ public class AdminControlPanel extends JPanel {
 				addBooks, removeSection, checkSales, removeBooks,
 				searchBooks, generateReport;
 
-		// TODO: Figure out how to separate within the groups
+		// Separating Lines
 		final JSeparator line = new JSeparator();
+		final JSeparator line2 = new JSeparator();
 
-		//final AppContext context = AppContext.getContext(); 
 		final GroupLayout layout = new GroupLayout(this);
 		
 		// Define button texts
@@ -36,40 +37,43 @@ public class AdminControlPanel extends JPanel {
 		GroupLayout.ParallelGroup vGroup   = layout.createParallelGroup();
 		GroupLayout.SequentialGroup hGroup = layout.createSequentialGroup();
 
-		// TODO: Parallel Groups fail to accept Alignment value
-		hGroup.addGroup( layout.createSequentialGroup()
+		vGroup.addGroup( layout.createSequentialGroup()
 			.addGroup(layout.createParallelGroup(GroupLayout.Alignment.CENTER)
-				.addComponent(updateBooks,20 , 150, 300)
-				.addComponent(addBooks,20 , 150, 300)
-				.addComponent(removeBooks,20 , 150, 300)
+				.addComponent(updateBooks    ,10 ,20 ,50)
+				.addComponent(addSections    ,10 ,20 ,50)
+				.addComponent(checkInventory ,10 ,20 ,50)
 			)
+			.addComponent(line)
 			.addGroup(layout.createParallelGroup(GroupLayout.Alignment.CENTER)
-				.addComponent(addSections,20 , 150, 300)
-				.addComponent(removeSection,20 , 150, 300)
-				.addComponent(searchBooks,20 , 150, 300)
+				.addComponent(addBooks       ,10  ,20 ,50)
+				.addComponent(removeSection  ,10  ,20 ,50)
+				.addComponent(checkSales     ,10  ,20 ,50)
 			)
+			.addComponent(line2)
 			.addGroup(layout.createParallelGroup(GroupLayout.Alignment.CENTER)
-				.addComponent(checkInventory,20 , 150, 300)
-				.addComponent(checkSales,20 , 150, 300)
-				.addComponent(generateReport,20 , 150, 300)
+				.addComponent(removeBooks    ,10 ,20 ,50)
+				.addComponent(searchBooks    ,10 ,20 ,50)
+				.addComponent(generateReport ,10 ,20 ,50)
 			)
 		);
 		
-		vGroup.addGroup( layout.createParallelGroup()
+		hGroup.addGroup( layout.createParallelGroup()
 			.addGroup(layout.createSequentialGroup()
-				.addComponent(updateBooks, 10, 20, 50)
-				.addComponent(addBooks, 10, 20, 50)
-				.addComponent(removeBooks, 10, 20, 50)
+				.addComponent(updateBooks    ,20 ,150 ,300)
+				.addComponent(addSections    ,20 ,150 ,300)
+				.addComponent(checkInventory ,20 ,150 ,300)
 			)
+			.addComponent(line)
 			.addGroup(layout.createSequentialGroup()
-				.addComponent(addSections, 10, 20, 50)
-				.addComponent(removeSection, 10, 20, 50)
-				.addComponent(searchBooks, 10, 20, 50)
+				.addComponent(addBooks       ,20 ,150 ,300)
+				.addComponent(removeSection  ,20 ,150 ,300)
+				.addComponent(checkSales     ,20 ,150 ,300)
 			)
+			.addComponent(line2)
 			.addGroup(layout.createSequentialGroup()
-				.addComponent(checkInventory, 10, 20, 50)
-				.addComponent(checkSales, 10, 20, 50)
-				.addComponent(generateReport, 10, 20, 50)
+				.addComponent(removeBooks    ,20 ,150 ,300)
+				.addComponent(searchBooks    ,20 ,150 ,300)
+				.addComponent(generateReport ,20 ,150 ,300)
 			)
 		);
 		

@@ -13,9 +13,9 @@ public class AdminPanel extends DividedPanel
 	@Override
 	public void onCreate(AppContext context) {
 		setNavigationPanel(new HomeAppBar());
-		addEmptyDividedElement(Short.MAX_VALUE);
+		addEmptyDividedElement(30);
 		addDividedElement(new AdminControlPanel(),10);
-		addEmptyDividedElement(Short.MAX_VALUE);
+		addEmptyDividedElement(30);
 		super.onCreate(context);
 	}
 }
