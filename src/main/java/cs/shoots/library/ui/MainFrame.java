@@ -36,7 +36,7 @@ public class MainFrame extends JFrame implements AppFrame {
         context.setFrame(this);
 
         // Set the screen to contributors panel
-        switchPanel("register");
+        switchPanel("login");
     }
 
     @Override

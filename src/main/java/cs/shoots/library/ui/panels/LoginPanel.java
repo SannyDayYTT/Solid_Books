@@ -1,43 +1,38 @@
 package cs.shoots.library.ui.panels;
 
+import cs.shoots.library.AppContext;
+import cs.shoots.library.ui.components.AppIcon;
+import cs.shoots.library.ui.components.DividedPanel;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
+import javax.imageio.ImageIO;
 import javax.swing.border.*;
 
-public class LoginPanel extends AuthPanel {
+public class LoginPanel extends DividedPanel {
     
-    // Variables declaration - do not modify                     
-    private final JButton loginButton;
-    private final JButton registerButton;
-    private final JLabel questionLabel;
-    private final JPasswordField passwordField;
-    private final JLabel passwordLabel;
-    private final JLabel userIconLabel;
-    private final JTextField emailField;
-    private final JLabel emailLabel;
-    
-    // End of variables declaration  
-    
-    public LoginPanel() {
+    private JButton loginButton;
+    private JPasswordField passwordField;
+    private JTextField emailField;
+    private final JPanel panel = new JPanel();
         
-        userIconLabel = new JLabel();
-        emailLabel = new JLabel();
+    @Override
+    public void onCreate(AppContext context){
+        
+        AppIcon userIconLabel = new AppIcon("userIcon.png", 128, 128);
+        JLabel emailLabel = new JLabel();
         emailField = new JTextField();
-        passwordLabel = new JLabel();
+        JLabel passwordLabel = new JLabel();
         passwordField = new JPasswordField();
         loginButton = new JButton();
-        questionLabel = new JLabel();
-        registerButton = new JButton();
+        JLabel questionLabel = new JLabel();
+        JLabel registerLabel = new JLabel();
 
         setBorder(LineBorder.createBlackLineBorder());
-        setAlignmentX(0.0F);
-        setAlignmentY(0.0F);
-        setPreferredSize(new Dimension(400, 600));
-
-        userIconLabel.setIcon(new ImageIcon(getClass().getResource("/userIcon.png"))); // NOI18N
-        userIconLabel.setDisabledIcon(new ImageIcon(getClass().getResource("/userIcon.png"))); // NOI18N
-
+        
+        Icon userIcon = new ImageIcon(getClass().getResource("/userIcon.png"));
+        userIconLabel.setIcon(userIcon);
+        
         emailLabel.setFont(new Font("Segoe UI This", 1, 18)); // NOI18N
         emailLabel.setHorizontalAlignment(SwingConstants.CENTER);
         emailLabel.setText("Email");
@@ -52,99 +47,114 @@ public class LoginPanel extends AuthPanel {
                 passwordFieldActionPerformed(evt);
                 
             }
+            
         });
 
         loginButton.setText("Login");
         loginButton.addActionListener(new ActionListener() {
+            
             public void actionPerformed(ActionEvent evt) {
                 loginButtonActionPerformed(evt);
             }
+            
         });
-
+        
         questionLabel.setText("You Don't Have an Account?");
-        questionLabel.setAlignmentY(0.0F);
-
-        registerButton.setBackground(new Color(242, 242, 242));
-        registerButton.setFont(new Font("Segoe UI This", 0, 14)); // NOI18N
-        registerButton.setForeground(new Color(0, 0, 244));
-        registerButton.setText("Sign Up");
-        registerButton.setAlignmentY(0.0F);
-        registerButton.setBorderPainted(false);
-        registerButton.setFocusable(false);
-        registerButton.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent evt) {
-                registerButtonActionPerformed(evt);
+        
+        registerLabel.setForeground(new Color(0, 0, 244));
+        registerLabel.setText("Register");
+        registerLabel.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent evt) {
+                registerLabelMouseClicked(evt);
             }
         });
-
-        GroupLayout layout = new GroupLayout(this);
-        setLayout(layout);
+        
+        GroupLayout layout = new GroupLayout(panel);
+        
+        panel.setLayout(layout);
+        panel.setBorder(LineBorder.createBlackLineBorder());
+        
         layout.setHorizontalGroup(
-            layout.createParallelGroup(GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(160, 160, 160)
-                .addComponent(loginButton)
-                .addGap(0, 0, Short.MAX_VALUE))
-            .addGroup(GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(44, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)
-                    .addGroup(GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(userIconLabel)
-                        .addGap(99, 99, 99))
-                    .addGroup(GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)
-                            .addComponent(passwordField, GroupLayout.Alignment.TRAILING, GroupLayout.PREFERRED_SIZE, 309, GroupLayout.PREFERRED_SIZE)
-                            .addComponent(emailField, GroupLayout.Alignment.TRAILING, GroupLayout.PREFERRED_SIZE, 309, GroupLayout.PREFERRED_SIZE)
-                            .addGroup(layout.createSequentialGroup()
-                                .addGroup(layout.createParallelGroup(GroupLayout.Alignment.LEADING)
-                                    .addGroup(layout.createSequentialGroup()
-                                        .addGap(129, 129, 129)
-                                        .addComponent(emailLabel))
-                                    .addGroup(layout.createSequentialGroup()
-                                        .addGap(113, 113, 113)
-                                        .addComponent(passwordLabel)))
-                                .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 114, GroupLayout.PREFERRED_SIZE)))
-                        .addGap(45, 45, 45))
-                    .addGroup(GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(questionLabel)
-                        .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(registerButton, GroupLayout.PREFERRED_SIZE, 78, GroupLayout.PREFERRED_SIZE)
-                        .addGap(72, 72, 72))))
+                layout.createParallelGroup()
+                        .addGroup(layout.createSequentialGroup()
+                            .addGap(0,0,Short.MAX_VALUE)
+                            .addComponent(userIconLabel, 128, 128, 128)
+                            .addGap(0,0,Short.MAX_VALUE))
+                        .addGroup(layout.createSequentialGroup()
+                            .addGap(0,0,Short.MAX_VALUE)
+                            .addComponent(emailLabel)
+                            .addGap(0,0,Short.MAX_VALUE))
+                        .addGroup(layout.createSequentialGroup()
+                            .addGap(0,0,Short.MAX_VALUE)
+                            .addComponent(passwordLabel)
+                            .addGap(0,0,Short.MAX_VALUE))
+                        .addGroup(layout.createSequentialGroup()
+                            .addGap(0,0,Short.MAX_VALUE)
+                            .addComponent(emailField, 0, 200, Short.MAX_VALUE)
+                            .addGap(0,0,Short.MAX_VALUE))
+                        .addGroup(layout.createSequentialGroup()
+                            .addGap(0,0,Short.MAX_VALUE)
+                            .addComponent(passwordField, 0, 200, Short.MAX_VALUE)
+                            .addGap(0,0,Short.MAX_VALUE))
+                        .addGroup(layout.createSequentialGroup()
+                            .addGap(0,0,Short.MAX_VALUE)
+                            .addComponent(loginButton, 0, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE)
+                            .addGap(0,0,Short.MAX_VALUE))
+                        .addGroup(layout.createSequentialGroup()
+                            .addGap(0,0,Short.MAX_VALUE)
+                            .addComponent(questionLabel)
+                            .addGap(2)
+                            .addComponent(registerLabel)
+                            .addGap(0,0,Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
-            layout.createParallelGroup(GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(33, 33, 33)
-                .addComponent(userIconLabel)
-                .addGap(48, 48, 48)
+            layout.createSequentialGroup()
+                .addGap(0,0,Short.MAX_VALUE)
+                .addComponent(userIconLabel, 128, 128, 128)
+                .addGap(20)
                 .addComponent(emailLabel)
-                .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(emailField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-                .addGap(15, 15, 15)
+                .addGap(5)
+                .addComponent(emailField, 0, GroupLayout.DEFAULT_SIZE, 18)
+                .addGap(5)
                 .addComponent(passwordLabel)
-                .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(passwordField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-                .addGap(24, 24, 24)
-                .addComponent(loginButton)
-                .addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, 100, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(GroupLayout.Alignment.BASELINE)
-                    .addComponent(questionLabel)
-                    .addComponent(registerButton, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
-                .addContainerGap())
+                .addGap(5)
+                .addComponent(passwordField, 0, GroupLayout.DEFAULT_SIZE, 18)
+                .addGap(5)
+                .addComponent(loginButton, 0, 20, 20)
+                .addGap(0,0,Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(GroupLayout.Alignment.CENTER)
+                        .addComponent(questionLabel)
+                        .addComponent(registerLabel))
         );
         
+        addEmptyDividedElement(1);
+        addDividedElement(panel, 1);
+        addEmptyDividedElement(1);
+        
+        try{
+            setBackgroundImage(ImageIO.read(getClass().getClassLoader().getResource("loginAndRegisterPagesBackground.jpg")));
+        }
+        catch(Exception exe){
+        }
+        
+        super.onCreate(context);
     }                   
 
     private void passwordFieldActionPerformed(ActionEvent evt) {                                              
         // TODO add your handling code here:
-    }                                             
+    }
+    
+    private void confPasswordFieldActionPerformed(ActionEvent evt) {                                              
+        // TODO add your handling code here:
+    }
 
     private void loginButtonActionPerformed(ActionEvent evt) {                                         
         // TODO add your handling code here:
-    }                                        
-
-    private void registerButtonActionPerformed(ActionEvent evt) {                                         
-        // TODO add your handling code here:
+    }
+    
+    private void registerLabelMouseClicked(MouseEvent evt) {                                         
+        getContext().switchPanel("register");
     }                                        
     
 }
