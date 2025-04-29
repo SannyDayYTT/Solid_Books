@@ -5,7 +5,6 @@ import cs.shoots.library.ui.components.AppIcon;
 import cs.shoots.library.ui.components.DividedPanel;
 import java.awt.*;
 import java.awt.event.*;
-import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.*;
 import javax.swing.border.LineBorder;
@@ -94,9 +93,6 @@ public class RegisterPanel extends DividedPanel{
         
         GroupLayout layout = new GroupLayout(panel);
         
-        panel.setLayout(layout);
-        panel.setBorder(LineBorder.createBlackLineBorder());
-        
         layout.setHorizontalGroup(
                 layout.createParallelGroup()
                         .addGroup(layout.createSequentialGroup()
@@ -153,19 +149,19 @@ public class RegisterPanel extends DividedPanel{
                 .addGap(20)
                 .addComponent(fullNameLabel)
                 .addGap(5)
-                .addComponent(fullNameField, 0, GroupLayout.DEFAULT_SIZE, 18)
+                .addComponent(fullNameField, 0, GroupLayout.DEFAULT_SIZE, 25)
                 .addGap(5)
                 .addComponent(emailLabel)
                 .addGap(5)
-                .addComponent(emailField, 0, GroupLayout.DEFAULT_SIZE, 18)
+                .addComponent(emailField, 0, GroupLayout.DEFAULT_SIZE, 25)
                 .addGap(5)
                 .addComponent(passwordLabel)
                 .addGap(5)
-                .addComponent(passwordField, 0, GroupLayout.DEFAULT_SIZE, 18)
+                .addComponent(passwordField, 0, GroupLayout.DEFAULT_SIZE, 25)
                 .addGap(5)
                 .addComponent(confPasswordLabel)
                 .addGap(5)
-                .addComponent(confPasswordField, 0, GroupLayout.DEFAULT_SIZE, 18)
+                .addComponent(confPasswordField, 0, GroupLayout.DEFAULT_SIZE, 25)
                 .addGap(5)
                 .addComponent(registerButton, 0, 20, 20)
                 .addGap(0,0,Short.MAX_VALUE)
@@ -173,6 +169,9 @@ public class RegisterPanel extends DividedPanel{
                         .addComponent(questionLabel)
                         .addComponent(loginLabel))
         );
+        
+        panel.setLayout(layout);
+        panel.setBorder(LineBorder.createBlackLineBorder());
         
         addEmptyDividedElement(1);
         addDividedElement(panel, 1);
@@ -185,7 +184,7 @@ public class RegisterPanel extends DividedPanel{
         }
         
         super.onCreate(context);
-    }                   
+    }
 
     private void passwordFieldActionPerformed(ActionEvent evt) {                                              
         // TODO add your handling code here:

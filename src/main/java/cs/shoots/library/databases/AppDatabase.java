@@ -18,7 +18,7 @@ public class AppDatabase {
     }
 
     public void loadDatabase() throws SQLException, ClassNotFoundException {
-        //connect();
+        connect();
     }
 
     private void connect() throws SQLException, ClassNotFoundException {

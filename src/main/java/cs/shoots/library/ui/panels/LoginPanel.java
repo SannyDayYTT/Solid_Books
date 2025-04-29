@@ -72,9 +72,6 @@ public class LoginPanel extends DividedPanel {
         
         GroupLayout layout = new GroupLayout(panel);
         
-        panel.setLayout(layout);
-        panel.setBorder(LineBorder.createBlackLineBorder());
-        
         layout.setHorizontalGroup(
                 layout.createParallelGroup()
                         .addGroup(layout.createSequentialGroup()
@@ -115,11 +112,11 @@ public class LoginPanel extends DividedPanel {
                 .addGap(20)
                 .addComponent(emailLabel)
                 .addGap(5)
-                .addComponent(emailField, 0, GroupLayout.DEFAULT_SIZE, 18)
+                .addComponent(emailField, 0, GroupLayout.DEFAULT_SIZE, 25)
                 .addGap(5)
                 .addComponent(passwordLabel)
                 .addGap(5)
-                .addComponent(passwordField, 0, GroupLayout.DEFAULT_SIZE, 18)
+                .addComponent(passwordField, 0, GroupLayout.DEFAULT_SIZE, 25)
                 .addGap(5)
                 .addComponent(loginButton, 0, 20, 20)
                 .addGap(0,0,Short.MAX_VALUE)
@@ -127,6 +124,9 @@ public class LoginPanel extends DividedPanel {
                         .addComponent(questionLabel)
                         .addComponent(registerLabel))
         );
+        
+        panel.setLayout(layout);
+        panel.setBorder(LineBorder.createBlackLineBorder());
         
         addEmptyDividedElement(1);
         addDividedElement(panel, 1);
@@ -139,7 +139,7 @@ public class LoginPanel extends DividedPanel {
         }
         
         super.onCreate(context);
-    }                   
+    }
 
     private void passwordFieldActionPerformed(ActionEvent evt) {                                              
         // TODO add your handling code here:
