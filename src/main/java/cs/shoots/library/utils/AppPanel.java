@@ -17,9 +17,19 @@ public abstract class AppPanel extends JPanel {
         // Override this method to add custom cleanup logic
     }
 
+    public void onRebuild(AppContext context) {
+        // Override this method to add custom build logic
+    }
+
+    public final void rebuild(AppContext context) {
+        onRebuild(context);
+        revalidate();
+        repaint();
+    }
+
     public <T extends AppController> T getController(String controller) {
         //noinspection unchecked
-        return (T) getContext().getController(controller);
+        return getContext().getController(controller);
     }
 
     public AppContext getContext() {

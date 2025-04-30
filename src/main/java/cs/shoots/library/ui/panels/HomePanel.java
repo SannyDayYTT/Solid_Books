@@ -4,18 +4,21 @@ import cs.shoots.library.AppContext;
 import cs.shoots.library.ui.components.AppBar;
 import cs.shoots.library.ui.components.DividedPanel;
 import cs.shoots.library.ui.components.home.HomeAppBar;
-import cs.shoots.library.ui.components.home.HomeLeftPanel;
-import cs.shoots.library.ui.components.home.HomeRightPanel;
+import cs.shoots.library.ui.components.home.HomeBookPreview;
+import cs.shoots.library.ui.components.home.HomeBooks;
+
+import javax.swing.*;
 
 public class HomePanel extends DividedPanel {
 
     @Override
     public void onCreate(AppContext context) {
-        setNavigationPanel(new HomeAppBar());
-        setAppBar(new AppBar());
-        addEmptyDividedElement(5);
-        addDividedElement(new HomeLeftPanel(), 10);
-        addDividedElement(new HomeRightPanel(), 10);
+        setNavigationPanel(new AppBar());
+        setAppBar(new HomeAppBar());
+        JScrollPane panel = new JScrollPane(new HomeBooks(context));
+        panel.getVerticalScrollBar().setUnitIncrement(100);
+        addDividedElement(panel, 2.0 / 3);
+        addDividedElement(new HomeBookPreview(), 1.0 / 3);
         super.onCreate(context);
     }
 }

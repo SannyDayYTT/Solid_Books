@@ -1,4 +1,6 @@
-package cs.shoots.library.utils;
+package cs.shoots.library.utils.interfaces;
+
+import cs.shoots.library.utils.AppPanel;
 
 import javax.swing.*;
 
