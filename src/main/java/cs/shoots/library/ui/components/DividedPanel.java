@@ -10,11 +10,11 @@ import java.util.List;
 
 public class DividedPanel extends AppPanel {
 
+    private final List<DividedElement> dividedElements = new ArrayList<>();
     private JPanel navigationPanel;
     private JPanel appBar;
-    private int navigationPanelHeight = 75;
+    private int navigationPanelHeight = 50;
     private int appBarHeight = 50;
-    private final List<DividedElement> dividedElements = new ArrayList<>();
     private double totalRatio = 0;
 
     @Override
@@ -65,6 +65,9 @@ public class DividedPanel extends AppPanel {
     public void addDividedElement(Component panel, double ratio) {
         if (ratio <= 0) {
             throw new IllegalArgumentException("Ratio must be greater than 0");
+        }
+        if (panel instanceof AppPanel) {
+            ((AppPanel) panel).onCreate(AppContext.getContext());
         }
         dividedElements.add(new DividedElement(panel, ratio));
         totalRatio += ratio;
