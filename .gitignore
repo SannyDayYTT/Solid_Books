@@ -133,3 +133,5 @@ fabric.properties
 .idea/
 .idea/**
 .idea/libraries/**
+
+config.yaml

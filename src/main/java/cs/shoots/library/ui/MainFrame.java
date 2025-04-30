@@ -1,8 +1,7 @@
 package cs.shoots.library.ui;
 
 import cs.shoots.library.AppContext;
-import cs.shoots.library.ui.panels.ContributorsPanel;
-import cs.shoots.library.ui.panels.HomePanel;
+import cs.shoots.library.ui.panels.*;
 import cs.shoots.library.utils.AppConstants;
 import cs.shoots.library.utils.AppPanel;
 import cs.shoots.library.utils.interfaces.AppFrame;
@@ -16,7 +15,10 @@ public class MainFrame extends JFrame implements AppFrame {
 
     private final Map<String, PanelBuilder> panels = Map.of(
             "contributors", ContributorsPanel::new,
-            "home", HomePanel::new
+            "home", HomePanel::new,
+            "login", LoginPanel::new,
+            "register", RegisterPanel::new,
+            "payment", PaymentPanel::new
     );
     private AppPanel currentPanel;
 
@@ -36,7 +38,7 @@ public class MainFrame extends JFrame implements AppFrame {
         context.setFrame(this);
 
         // Set the screen to contributors panel
-        switchPanel("home");
+        switchPanel("register");
     }
 
     @Override
