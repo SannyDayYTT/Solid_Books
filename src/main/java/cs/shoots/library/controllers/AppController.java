@@ -16,5 +16,7 @@ public abstract class AppController {
         return appContext.getDatabase().getConnection();
     }
 
-    public void onClose() {};
+    public void onClose() {
+    }
+
 }

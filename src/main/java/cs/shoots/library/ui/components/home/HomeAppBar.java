@@ -1,5 +1,6 @@
 package cs.shoots.library.ui.components.home;
 
+import cs.shoots.library.ui.components.AppButton;
 import cs.shoots.library.ui.components.AppDialog;
 
 import javax.swing.*;
@@ -12,10 +13,13 @@ public class HomeAppBar extends JPanel {
     public HomeAppBar() {
         setBorder(new MatteBorder(2, 0, 2, 0, Color.BLACK));
         final GroupLayout layout = new GroupLayout(this);
-        HomeAppBarButton genreSelection = new HomeAppBarButton("Genres", this::showGenreSelectionPane);
-        HomeAppBarButton selectionSelection = new HomeAppBarButton("Sections", () -> {});
-        HomeAppBarButton newArrival = new HomeAppBarButton("New Arrivals", () -> {});
-        HomeAppBarButton bestSellers = new HomeAppBarButton("Best Sellers", () -> {});
+        AppButton genreSelection = new AppButton("Genres", this::showGenreSelectionPane);
+        AppButton selectionSelection = new AppButton("Sections", () -> {
+        });
+        AppButton newArrival = new AppButton("New Arrivals", () -> {
+        });
+        AppButton bestSellers = new AppButton("Best Sellers", () -> {
+        });
 
         layout.setAutoCreateContainerGaps(true);
         layout.setAutoCreateGaps(true);
@@ -41,16 +45,5 @@ public class HomeAppBar extends JPanel {
             // Handle the selected items
             System.out.println("Selected genres: " + selectedItems);
         });
-    }
-
-    private void showSectionsSelectionPane() {
-        AppDialog.showDialog("Genre Selection", Arrays.asList("Fiction", "Non-Fiction", "Science Fiction", "Fantasy", "Mystery"), selectedItems -> {
-            // Handle the selected items
-            System.out.println("Selected genres: " + selectedItems);
-        });
-    }
-
-    public static class TE {
-
     }
 }

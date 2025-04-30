@@ -1,11 +1,11 @@
-package cs.shoots.library.ui.components.home;
+package cs.shoots.library.ui.components;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 
-public class HomeAppBarButton extends JButton {
+public class AppButton extends JButton {
 
-    public HomeAppBarButton(String text, Runnable runnable) {
+    public AppButton(String text, Runnable runnable) {
         super(text);
         addActionListener(new AbstractAction() {
             @Override

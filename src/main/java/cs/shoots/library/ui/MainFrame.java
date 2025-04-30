@@ -3,9 +3,10 @@ package cs.shoots.library.ui;
 import cs.shoots.library.AppContext;
 import cs.shoots.library.ui.panels.ContributorsPanel;
 import cs.shoots.library.ui.panels.HomePanel;
-import cs.shoots.library.utils.AppFrame;
+import cs.shoots.library.utils.AppConstants;
 import cs.shoots.library.utils.AppPanel;
-import cs.shoots.library.utils.PanelBuilder;
+import cs.shoots.library.utils.interfaces.AppFrame;
+import cs.shoots.library.utils.interfaces.PanelBuilder;
 
 import javax.swing.*;
 import java.awt.*;
@@ -27,7 +28,7 @@ public class MainFrame extends JFrame implements AppFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         // Set the size of the main frame
-        setSize(800, 600);
+        setSize(AppConstants.APP_WIDTH, AppConstants.APP_HEIGHT);
 
         // Set the location of the main frame to the center of the screen
         setLocationRelativeTo(null);

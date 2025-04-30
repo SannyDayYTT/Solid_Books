@@ -1,11 +1,9 @@
 package cs.shoots.library;
 
 import cs.shoots.library.config.AppConfig;
-import cs.shoots.library.controllers.AppController;
-import cs.shoots.library.controllers.ContributorsController;
-import cs.shoots.library.controllers.MainController;
+import cs.shoots.library.controllers.*;
 import cs.shoots.library.databases.AppDatabase;
-import cs.shoots.library.utils.AppFrame;
+import cs.shoots.library.utils.interfaces.AppFrame;
 
 import java.io.IOException;
 import java.sql.SQLException;
@@ -20,15 +18,15 @@ public class AppContext {
 
     // Application database
     private final AppDatabase appDatabase = new AppDatabase(this);
-
-    private AppFrame appFrame;
-
-    // ALl the controllers
-
     private final Map<String, AppController> controllers = Map.of(
             "main", new MainController(this),
-            "contributors", new ContributorsController(this)
+            "home", new HomeController(this),
+            "contributors", new ContributorsController(this),
+            "books", new BookController(this)
     );
+
+    // ALl the controllers
+    private AppFrame appFrame;
 
     public static AppContext getContext() {
         return context;
@@ -56,8 +54,9 @@ public class AppContext {
         return appDatabase;
     }
 
-    public AppController getController(String name) {
-        return controllers.get(name.toLowerCase());
+    public <T extends AppController> T getController(String name) {
+        //noinspection unchecked
+        return (T) controllers.get(name.toLowerCase());
     }
 
     public AppFrame getFrame() {

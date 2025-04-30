@@ -9,18 +9,20 @@ public class AppBar extends JPanel {
     public AppBar() {
         final GroupLayout layout = new GroupLayout(this);
 
-        AppIcon icon = new AppIcon("logo_solid_books.png", 96, 64);
+        AppIcon icon = new AppIcon("logo_solid_books.png", 64, 40);
 
-        AppIcon homeIcon = new AppIcon("home.png", 64, 64);
-        AppIcon shoppingCart = new AppIcon("cart.png", 64, 64);
-        AppIcon userProfile = new AppIcon("user.png", 64, 64);
+        AppIcon homeIcon = new AppIcon("home.png", 40, 40);
+        AppIcon shoppingCart = new AppIcon("cart.png", 40, 40);
+        AppIcon userProfile = new AppIcon("user.png", 40, 40);
 
-        TextField textField = new TextField(100);
+        JTextField textField = new JTextField(100);
+        textField.setMargin(new Insets(0, 10, 0, 10));
+
         layout.setAutoCreateGaps(true);
         layout.setVerticalGroup(layout.createParallelGroup()
                 .addComponent(icon)
                 .addComponent(homeIcon)
-                .addComponent(textField,  GroupLayout.Alignment.CENTER,0, GroupLayout.DEFAULT_SIZE, 40)
+                .addComponent(textField, GroupLayout.Alignment.CENTER, 0, GroupLayout.DEFAULT_SIZE, 40)
                 .addComponent(shoppingCart)
                 .addComponent(userProfile)
         );
@@ -29,7 +31,7 @@ public class AppBar extends JPanel {
                 .addComponent(icon)
                 .addComponent(homeIcon)
                 .addGap(100)
-                .addComponent(textField,  0, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(textField, 0, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGap(100)
                 .addComponent(shoppingCart)
                 .addComponent(userProfile)
