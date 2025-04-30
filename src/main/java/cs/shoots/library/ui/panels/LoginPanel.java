@@ -12,7 +12,7 @@ public class LoginPanel extends AuthPanel {
         createPasswordField("password", "Password");
 
         createButton("Login", () -> {
-            System.out.println("Name: %s, Email: %s, Password: %s".formatted(
+            System.out.println("Email: %s, Password: %s".formatted(
                     getText("email"),
                     getText("password")
             ));
