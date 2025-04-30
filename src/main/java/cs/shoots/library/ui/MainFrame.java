@@ -2,7 +2,6 @@ package cs.shoots.library.ui;
 
 import cs.shoots.library.AppContext;
 import cs.shoots.library.ui.panels.*;
-import cs.shoots.library.utils.AppFrame;
 import cs.shoots.library.utils.AppConstants;
 import cs.shoots.library.utils.AppPanel;
 import cs.shoots.library.utils.interfaces.AppFrame;
@@ -18,7 +17,8 @@ public class MainFrame extends JFrame implements AppFrame {
             "contributors", ContributorsPanel::new,
             "home", HomePanel::new,
             "login", LoginPanel::new,
-            "register", RegisterPanel::new
+            "register", RegisterPanel::new,
+            "payment", PaymentPanel::new
     );
     private AppPanel currentPanel;
 
@@ -38,7 +38,7 @@ public class MainFrame extends JFrame implements AppFrame {
         context.setFrame(this);
 
         // Set the screen to contributors panel
-        switchPanel("login");
+        switchPanel("register");
     }
 
     @Override
