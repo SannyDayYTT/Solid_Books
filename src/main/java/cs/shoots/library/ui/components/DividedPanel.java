@@ -13,8 +13,10 @@ public class DividedPanel extends AppPanel {
     private final List<DividedElement> dividedElements = new ArrayList<>();
     private JPanel navigationPanel;
     private JPanel appBar;
+    private JPanel footer;
     private int navigationPanelHeight = 50;
     private int appBarHeight = 50;
+    private int footerHeight = 50;
     private double totalRatio = 0;
 
     @Override
@@ -57,6 +59,11 @@ public class DividedPanel extends AppPanel {
             verticalSequential.addComponent(splitPanel, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE);
         }
 
+        if (footer != null) {
+            horizontalParallel.addComponent(footer, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE);
+            verticalSequential.addComponent(footer, footerHeight, footerHeight, footerHeight);
+        }
+
         layout.setHorizontalGroup(horizontalParallel);
         layout.setVerticalGroup(verticalSequential);
         setLayout(layout);
@@ -91,12 +98,20 @@ public class DividedPanel extends AppPanel {
         this.appBar = appBar;
     }
 
+    public void setFooter(JPanel footer) {
+        this.footer = footer;
+    }
+
     public void setAppBarHeight(int appBarHeight) {
         this.appBarHeight = appBarHeight;
     }
 
     public void setNavigationPanelHeight(int navigationPanelHeight) {
         this.navigationPanelHeight = navigationPanelHeight;
+    }
+
+    public void setFooterHeight(int footerHeight) {
+        this.footerHeight = footerHeight;
     }
 
     record DividedElement(Component panel, double ratio) {
