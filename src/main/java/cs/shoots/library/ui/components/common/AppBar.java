@@ -1,4 +1,4 @@
-package cs.shoots.library.ui.components;
+package cs.shoots.library.ui.components.common;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;

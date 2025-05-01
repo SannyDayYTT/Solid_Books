@@ -4,6 +4,7 @@ import cs.shoots.library.AppContext;
 import cs.shoots.library.controllers.HomeController;
 import cs.shoots.library.models.BookMetadata;
 import cs.shoots.library.models.interfaces.IBook;
+import cs.shoots.library.ui.components.common.AppIcon;
 import cs.shoots.library.utils.AppConstants;
 
 import javax.swing.*;

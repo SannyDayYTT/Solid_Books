@@ -1,7 +1,7 @@
 package cs.shoots.library.ui.components.home;
 
-import cs.shoots.library.ui.components.AppButton;
-import cs.shoots.library.ui.components.AppDialog;
+import cs.shoots.library.ui.components.common.AppButton;
+import cs.shoots.library.ui.components.common.AppDialog;
 
 import javax.swing.*;
 import javax.swing.border.MatteBorder;
