@@ -1,5 +1,8 @@
 package cs.shoots.library.ui.panels.auth;
 
+import cs.shoots.library.controllers.AuthController;
+import cs.shoots.library.utils.interfaces.AppFrame;
+
 public class RegisterPanel extends AuthPanel {
 
 
@@ -13,14 +16,20 @@ public class RegisterPanel extends AuthPanel {
 
         createPasswordField("confirm", "Confirm Password");
 
-        createButton("Register", () -> {
-            System.out.printf(
-                    "Name: %s, Email: %s, Password: %s%n", getText("name"),
-                    getText("email"),
-                    getText("password")
-            );
-        });
+        createButton("Register", this::register);
 
         setFooter("Already have an account?", "Login", "login");
+    }
+
+    private void register() {
+        final AuthController controller = getController("auth");
+        try {
+            controller.register(getText("name"), getText("email"), getText("password"), getText("confirm"));
+            getContext().switchPanel("home");
+            // Handle successful login
+        } catch (IllegalStateException e) {
+            // Handle login error
+            AppFrame.showError(e.getMessage());
+        }
     }
 }

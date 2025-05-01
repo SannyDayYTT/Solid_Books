@@ -6,14 +6,14 @@ import java.sql.Connection;
 
 public abstract class AppController {
 
-    protected final AppContext appContext;
+    protected final AppContext context;
 
     public AppController(AppContext context) {
-        this.appContext = context;
+        this.context = context;
     }
 
     public Connection getConnection() {
-        return appContext.getDatabase().getConnection();
+        return context.getDatabase().getConnection();
     }
 
     public void onClose() {

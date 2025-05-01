@@ -1,12 +1,16 @@
 package cs.shoots.library.ui;
 
 import cs.shoots.library.AppContext;
+import cs.shoots.library.controllers.AuthController;
+import cs.shoots.library.enums.UserType;
+import cs.shoots.library.models.users.User;
 import cs.shoots.library.ui.panels.ContributorsPanel;
 import cs.shoots.library.ui.panels.HomePanel;
 import cs.shoots.library.ui.panels.PaymentPanel;
 import cs.shoots.library.ui.panels.auth.LoginPanel;
 import cs.shoots.library.ui.panels.auth.RegisterPanel;
 import cs.shoots.library.ui.panels.cart.CartPanel;
+import cs.shoots.library.ui.panels.AdminPanel;
 import cs.shoots.library.utils.AppConstants;
 import cs.shoots.library.utils.AppPanel;
 import cs.shoots.library.utils.interfaces.AppFrame;
@@ -21,6 +25,7 @@ public class MainFrame extends JFrame implements AppFrame {
     private final Map<String, PanelBuilder> panels = Map.of(
             "contributors", ContributorsPanel::new,
             "home", HomePanel::new,
+            "admin", AdminPanel::new,
             "login", LoginPanel::new,
             "register", RegisterPanel::new,
             "payment", PaymentPanel::new,
@@ -43,8 +48,22 @@ public class MainFrame extends JFrame implements AppFrame {
 
         context.setFrame(this);
 
+        context.<AuthController>getController("auth").login("saleh@alashoor.dev", "ssh1212");
+
+        User user = User.CURRENT_USER;
+        if (user != null) {
+            if (user.getType() == UserType.LIBRARIAN) {
+                // Set the screen to contributors panel
+                switchPanel("admin");
+            } else {
+                // Set the screen to payment panel
+                switchPanel("home");
+            }
+            return;
+        }
+
         // Set the screen to contributors panel
-        switchPanel("cart");
+        switchPanel("login");
     }
 
     @Override

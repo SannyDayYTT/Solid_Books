@@ -22,7 +22,8 @@ public class AppContext {
             "main", new MainController(this),
             "home", new HomeController(this),
             "contributors", new ContributorsController(this),
-            "books", new BookController(this)
+            "books", new BookController(this),
+            "auth", new AuthController(this)
     );
 
     // ALl the controllers
