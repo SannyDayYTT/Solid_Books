@@ -1,4 +1,4 @@
-package cs.shoots.library.ui.components;
+package cs.shoots.library.ui.components.common;
 
 import cs.shoots.library.AppContext;
 import cs.shoots.library.utils.AppPanel;
@@ -29,11 +29,17 @@ public class DividedPanel extends AppPanel {
         GroupLayout.SequentialGroup verticalSequential = layout.createSequentialGroup();
 
         if (navigationPanel != null) {
+            if (navigationPanel instanceof AppPanel) {
+                ((AppPanel) navigationPanel).onCreate(AppContext.getContext());
+            }
             horizontalParallel.addComponent(navigationPanel, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE);
             verticalSequential.addComponent(navigationPanel, navigationPanelHeight, navigationPanelHeight, navigationPanelHeight);
         }
 
         if (appBar != null) {
+            if (appBar instanceof AppPanel) {
+                ((AppPanel) appBar).onCreate(AppContext.getContext());
+            }
             horizontalParallel.addComponent(appBar, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE);
             verticalSequential.addComponent(appBar, appBarHeight, appBarHeight, appBarHeight);
         }
@@ -60,6 +66,9 @@ public class DividedPanel extends AppPanel {
         }
 
         if (footer != null) {
+            if (footer instanceof AppPanel) {
+                ((AppPanel) footer).onCreate(AppContext.getContext());
+            }
             horizontalParallel.addComponent(footer, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE);
             verticalSequential.addComponent(footer, footerHeight, footerHeight, footerHeight);
         }

@@ -1,7 +1,7 @@
 package cs.shoots.library.ui.panels;
 
 import cs.shoots.library.AppContext;
-import cs.shoots.library.ui.components.DividedPanel;
+import cs.shoots.library.ui.components.common.DividedPanel;
 
 import javax.swing.*;
 import javax.swing.border.Border;

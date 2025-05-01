@@ -1,8 +1,8 @@
-package cs.shoots.library.ui.components.auth;
+package cs.shoots.library.ui.panels.auth;
 
 import cs.shoots.library.AppContext;
-import cs.shoots.library.ui.components.AppIcon;
-import cs.shoots.library.ui.components.DividedPanel;
+import cs.shoots.library.ui.components.common.AppIcon;
+import cs.shoots.library.ui.components.common.DividedPanel;
 import cs.shoots.library.utils.interfaces.AppFrame;
 
 import javax.imageio.ImageIO;

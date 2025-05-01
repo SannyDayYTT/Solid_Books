@@ -1,6 +1,7 @@
 package cs.shoots.library;
 
 import cs.shoots.library.ui.MainFrame;
+import org.jetbrains.annotations.NotNull;
 
 import javax.swing.*;
 import java.awt.event.WindowAdapter;
@@ -19,20 +20,7 @@ public class Main {
                 System.out.println("Starting application...");
 
                 // Initialize the main frame
-                final JFrame mainFrame = new MainFrame(appContext);
-
-                // Set the default close operation to exit the application
-                mainFrame.addWindowListener(new WindowAdapter() {
-                    @Override
-                    public void windowClosing(WindowEvent e) {
-                        try {
-                            appContext.close();
-                        } catch (SQLException ex) {
-                            System.out.println("Unable to free resources!");
-                        }
-                        System.out.println("Application closed.");
-                    }
-                });
+                final JFrame mainFrame = getFrame(appContext);
 
                 // Set the main frame to be visible
                 mainFrame.setVisible(true);
@@ -50,6 +38,24 @@ public class Main {
                 e.printStackTrace();
             }
         });
+    }
+
+    private static @NotNull JFrame getFrame(AppContext appContext) {
+        final JFrame mainFrame = new MainFrame(appContext);
+
+        // Set the default close operation to exit the application
+        mainFrame.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                try {
+                    appContext.close();
+                } catch (SQLException ex) {
+                    System.out.println("Unable to free resources!");
+                }
+                System.out.println("Application closed.");
+            }
+        });
+        return mainFrame;
     }
 
 }

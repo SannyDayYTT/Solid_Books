@@ -1,8 +1,8 @@
 package cs.shoots.library.ui.panels;
 
 import cs.shoots.library.AppContext;
-import cs.shoots.library.ui.components.AppBar;
-import cs.shoots.library.ui.components.DividedPanel;
+import cs.shoots.library.ui.components.common.AppBar;
+import cs.shoots.library.ui.components.common.DividedPanel;
 import cs.shoots.library.ui.components.home.HomeAppBar;
 import cs.shoots.library.ui.components.home.HomeBookPreview;
 import cs.shoots.library.ui.components.home.HomeBooks;
