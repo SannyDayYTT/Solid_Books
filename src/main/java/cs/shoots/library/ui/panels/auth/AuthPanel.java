@@ -1,4 +1,4 @@
-package cs.shoots.library.ui.components.auth;
+package cs.shoots.library.ui.panels.auth;
 
 import cs.shoots.library.AppContext;
 import cs.shoots.library.ui.components.AppIcon;

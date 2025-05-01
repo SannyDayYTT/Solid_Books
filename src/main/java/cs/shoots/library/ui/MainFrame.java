@@ -2,6 +2,8 @@ package cs.shoots.library.ui;
 
 import cs.shoots.library.AppContext;
 import cs.shoots.library.ui.panels.*;
+import cs.shoots.library.ui.panels.auth.LoginPanel;
+import cs.shoots.library.ui.panels.auth.RegisterPanel;
 import cs.shoots.library.utils.AppConstants;
 import cs.shoots.library.utils.AppPanel;
 import cs.shoots.library.utils.interfaces.AppFrame;

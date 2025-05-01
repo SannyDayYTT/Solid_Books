@@ -1,6 +1,4 @@
-package cs.shoots.library.ui.panels;
-
-import cs.shoots.library.ui.components.auth.AuthPanel;
+package cs.shoots.library.ui.panels.auth;
 
 public class RegisterPanel extends AuthPanel {
 
@@ -16,11 +14,11 @@ public class RegisterPanel extends AuthPanel {
         createPasswordField("confirm", "Confirm Password");
 
         createButton("Register", () -> {
-            System.out.println("Name: %s, Email: %s, Password: %s".formatted(
-                    getText("name"),
+            System.out.printf(
+                    "Name: %s, Email: %s, Password: %s%n", getText("name"),
                     getText("email"),
                     getText("password")
-            ));
+            );
         });
 
         setFooter("Already have an account?", "Login", "login");
