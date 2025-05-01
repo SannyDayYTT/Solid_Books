@@ -9,6 +9,7 @@ import cs.shoots.library.ui.panels.ContributorsPanel;
 import cs.shoots.library.ui.panels.HomePanel;
 import cs.shoots.library.ui.panels.auth.LoginPanel;
 import cs.shoots.library.ui.panels.auth.RegisterPanel;
+import cs.shoots.library.ui.panels.AdminPanel;
 import cs.shoots.library.ui.panels.cart.CartPanel;
 import cs.shoots.library.ui.panels.cart.PaymentPanel;
 import cs.shoots.library.utils.AppConstants;
@@ -29,7 +30,8 @@ public class MainFrame extends JFrame implements AppFrame {
             "login", LoginPanel::new,
             "register", RegisterPanel::new,
             "payment", PaymentPanel::new,
-            "cart", CartPanel::new
+            "cart", CartPanel::new,
+            "admin", AdminPanel::new
     );
     private AppPanel currentPanel;
 
@@ -62,8 +64,8 @@ public class MainFrame extends JFrame implements AppFrame {
             return;
         }
 
-        // Set the screen to contributors panel
-        switchPanel("login");
+        // Set Starting Panel
+        switchPanel("admin");
     }
 
     @Override
