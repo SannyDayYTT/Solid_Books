@@ -128,7 +128,7 @@ public abstract class User implements IUser {
         try (PreparedStatement preparedStatement = appDatabase.getConnection().prepareStatement("UPDATE `users` SET `name` = ?, `email` = ? WHERE `id` = ?")) {
             preparedStatement.setString(1, name);
             preparedStatement.setString(2, email.toLowerCase());
-            preparedStatement.setInt(4, id);
+            preparedStatement.setInt(3, id);
             preparedStatement.executeUpdate();
         } catch (Exception e) {
             throw new RuntimeException(e);
