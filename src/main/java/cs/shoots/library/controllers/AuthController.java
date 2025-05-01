@@ -1,6 +1,7 @@
 package cs.shoots.library.controllers;
 
 import cs.shoots.library.AppContext;
+import cs.shoots.library.models.users.Customer;
 import cs.shoots.library.models.users.User;
 import org.jetbrains.annotations.NotNull;
 
@@ -20,14 +21,15 @@ public class AuthController extends AppController {
 
         final Connection connection = getConnection();
 
-        try (PreparedStatement statement = connection.prepareStatement("SELECT * FROM users WHERE email = ? AND password = ?")) {
+        try (PreparedStatement statement = connection.prepareStatement("SELECT * FROM `users` WHERE `email` = ? AND `password` = ?")) {
             statement.setString(1, email);
             statement.setString(2, User.digestPassword(password));
             ResultSet resultSet = statement.executeQuery();
             if (resultSet.next()) {
                 // User found, proceed with login
-                User.CURRENT_USER = User.fromResultSet(resultSet);
-                context.switchPanel("home");
+                User currentUser = User.fromResultSet(resultSet);
+                currentUser.read(connection);
+                User.CURRENT_USER = currentUser;
             } else {
                 throw new IllegalStateException("Invalid email or password");
             }
@@ -45,6 +47,12 @@ public class AuthController extends AppController {
             throw new IllegalStateException("Passwords do not match");
         }
 
-        final Connection connection = getConnection();
+        final User user = new Customer(name, email, password);
+        try {
+            user.create();
+            User.CURRENT_USER = user;
+        } catch (Exception e) {
+            throw new IllegalStateException("Error during registration: " + e.getMessage());
+        }
     }
 }

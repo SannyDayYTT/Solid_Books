@@ -18,8 +18,7 @@ public class LoginPanel extends AuthPanel {
         final AuthController controller = getController("auth");
         try {
             controller.login(getText("email"), getText("password"));
-
-            System.out.println("Login successful");
+            getContext().switchPanel("home");
             // Handle successful login
         } catch (IllegalStateException e) {
             // Handle login error

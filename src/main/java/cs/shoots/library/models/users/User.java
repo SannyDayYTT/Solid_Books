@@ -9,9 +9,7 @@ import cs.shoots.library.models.interfaces.IUser;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 import java.util.Base64;
 import java.util.Date;
 
@@ -24,8 +22,7 @@ public abstract class User implements IUser {
     private String name;
     private OperationType operationType;
 
-    public User(int id, String name, String email, String password) {
-        this.id = id;
+    public User(String name, String email, String password) {
         this.name = name;
         this.email = email;
         this.password = password;
@@ -44,14 +41,10 @@ public abstract class User implements IUser {
 
     public static User fromResultSet(ResultSet resultSet) throws java.sql.SQLException {
         final UserType userType = UserType.valueOf(resultSet.getString("role").toUpperCase());
-        switch (userType) {
-            case LIBRARIAN:
-                return new Librarian(resultSet);
-//            case customer:
-//                return new User(resultSet.getInt("id"), userType, resultSet.getString("name"), resultSet.getString("email"), resultSet.getString("password")) {};
-            default:
-                throw new IllegalArgumentException("Unknown user type: " + userType);
-        }
+        return switch (userType) {
+            case LIBRARIAN -> new Librarian(resultSet);
+            case CUSTOMER -> new Customer(resultSet);
+        };
     }
 
     public static String digestPassword(String password) {
@@ -103,23 +96,26 @@ public abstract class User implements IUser {
     public void create() {
         if (operationType != OperationType.CREATE)
             throw new UnsupportedOperationException("User already exists");
-
         final AppContext appContext = AppContext.getContext();
         final AppDatabase appDatabase = appContext.getDatabase();
-        try (PreparedStatement preparedStatement = appDatabase.getConnection().prepareStatement("INSERT INTO `users` (`name`, `email`, `password`, `role`) VALUES (?, ?, ?, ?)")) {
+
+        Connection connection = appDatabase.getConnection();
+        try (PreparedStatement preparedStatement = connection.prepareStatement("INSERT INTO `users` (`name`, `email`, `password`, `role`) VALUES (?, ?, ?, ?);", Statement.RETURN_GENERATED_KEYS)) {
             preparedStatement.setString(1, name);
             preparedStatement.setString(2, email.toLowerCase());
-            preparedStatement.setString(3, password);
+            preparedStatement.setString(3, digestPassword(password));
             preparedStatement.setString(4, getType().name().toLowerCase());
-
-            ResultSet resultSet = preparedStatement.executeQuery();
-
+            preparedStatement.execute();
+            final ResultSet resultSet = preparedStatement.getGeneratedKeys();
             if (resultSet.next()) {
-                id = resultSet.getInt("id");
-                operationType = OperationType.CREATE;
+                id = resultSet.getInt(1);
             } else {
                 throw new RuntimeException("Failed to create user");
             }
+        } catch (SQLIntegrityConstraintViolationException exception) {
+            throw new IllegalArgumentException("Email already exists");
+        } catch (SQLException exception) {
+            throw new RuntimeException("Failed to create user", exception);
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
