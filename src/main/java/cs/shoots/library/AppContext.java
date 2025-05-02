@@ -26,7 +26,8 @@ public class AppContext {
             "books", new BookController(this),
             "metadata", new MetadataController(this),
             "auth", new AuthController(this),
-            "cart", new CartController(this)
+            "cart", new CartController(this),
+            "admin", new AdminController(this)
     );
 
     private AppFrame appFrame;

@@ -18,12 +18,12 @@ public class Book implements IBook {
 
     private final int id;
     private final Map<MetadataType, List<BookMetadata>> metadataMap = MetadataType.newMetadataMap(true);
+    private final OperationType operationType;
     private String title;
     private String edition;
     private double price;
     private int quantity;
     private int pages;
-    private final OperationType operationType;
     private Date publishedAt;
     private Metadata publisher;
     private Metadata section;

@@ -1,7 +1,5 @@
 package cs.shoots.library.ui.components;
 
-import cs.shoots.library.AppContext;
-import cs.shoots.library.controllers.HomeController;
 import cs.shoots.library.enums.MetadataType;
 import cs.shoots.library.models.books.Metadata;
 import cs.shoots.library.models.interfaces.IBook;
@@ -11,9 +9,10 @@ import cs.shoots.library.utils.AppConstants;
 import javax.swing.*;
 import javax.swing.border.MatteBorder;
 import java.awt.*;
+import java.util.function.Consumer;
 
 public class BookTile extends JPanel {
-    public BookTile(IBook book) {
+    public BookTile(IBook book, Consumer<IBook> onClick) {
         this.setPreferredSize(new Dimension(AppConstants.BOOK_TILE_WIDTH, AppConstants.BOOK_TILE_HEIGHT));
 
         final GroupLayout layout = new GroupLayout(this);
@@ -52,12 +51,13 @@ public class BookTile extends JPanel {
         setBorder(new MatteBorder(1, 1, 1, 1, Color.BLACK));
         setLayout(layout);
 
-        setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-        addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                final HomeController controller = AppContext.getContext().getController("home");
-                controller.setSelectedBook(book);
-            }
-        });
+        if (onClick != null) {
+            setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+            addMouseListener(new java.awt.event.MouseAdapter() {
+                public void mouseClicked(java.awt.event.MouseEvent evt) {
+                    onClick.accept(book);
+                }
+            });
+        }
     }
 }
