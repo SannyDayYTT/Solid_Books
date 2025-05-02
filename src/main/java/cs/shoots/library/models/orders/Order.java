@@ -60,7 +60,7 @@ public class Order implements IOperations {
             if (resultSet.next()) {
                 id = resultSet.getInt(1);
             } else {
-                throw new RuntimeException("Failed to create user");
+                throw new RuntimeException("Failed to create order");
             }
 
             System.out.println("Order created with ID: " + id);
