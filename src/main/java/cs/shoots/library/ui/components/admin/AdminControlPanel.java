@@ -25,10 +25,8 @@ public class AdminControlPanel extends JPanel {
         layout.setAutoCreateGaps(true);
         layout.setAutoCreateContainerGaps(true);
 
-
-        GroupLayout.ParallelGroup verticalGroup = layout.createParallelGroup();
-        GroupLayout.SequentialGroup horizontalGroup = layout.createSequentialGroup();
-
+        GroupLayout.SequentialGroup verticalGroup = layout.createSequentialGroup();
+        GroupLayout.ParallelGroup horizontalGroup = layout.createParallelGroup();
 		
 		verticalGroup.addGroup( layout.createSequentialGroup()
 			.addGroup(layout.createParallelGroup(GroupLayout.Alignment.CENTER)

@@ -2,7 +2,7 @@ package cs.shoots.library.ui.components.admin;
 
 import cs.shoots.library.AppContext;
 import cs.shoots.library.controllers.AdminController;
-import cs.shoots.library.models.BookMetadata;
+import cs.shoots.library.models.books.BookMetadata;
 import cs.shoots.library.models.interfaces.IBook;
 import cs.shoots.library.ui.components.common.AppButton;
 import cs.shoots.library.ui.components.common.AppIcon;
@@ -16,6 +16,7 @@ import java.util.Map;
 
 public class AdminBookPreview extends AppPanel {
 
+    // Add a class like Hassan Suggested instead of whatever I was thinking here
     private final Map<String, JComponent> fields = new HashMap<>();
 
     @Override
@@ -64,9 +65,10 @@ public class AdminBookPreview extends AppPanel {
         // buttons
         /*buttonVerticalGroup
                 .addComponent(rentButton, GroupLayout.Alignment.LEADING)
-                .addComponent(buyButton, GroupLayout.Alignment.LEADING);*/
+                .addComponent(buyButton, GroupLayout.Alignment.LEADING);
 
         verticalGroup.addGroup(buttonVerticalGroup);
+        */
 
         // horizontal information
         horizontalGroup.addComponent(icon, 0, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -79,11 +81,11 @@ public class AdminBookPreview extends AppPanel {
                 .addComponent(price, 0, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE);
 
         // buttons
-        buttonHorizontalGroup
+        /*buttonHorizontalGroup
                 .addComponent(rentButton, 0, GroupLayout.DEFAULT_SIZE, 200)
                 .addComponent(buyButton, 0, GroupLayout.DEFAULT_SIZE, 200);
 
-        horizontalGroup.addGroup(buttonHorizontalGroup);
+        horizontalGroup.addGroup(buttonHorizontalGroup);*/
 
         layout.setVerticalGroup(verticalGroup);
         layout.setHorizontalGroup(horizontalGroup);
@@ -93,10 +95,11 @@ public class AdminBookPreview extends AppPanel {
 
     @Override
     public void onRebuild(AppContext context) {
-        final HomeController controller = context.getController("admin");
+        final AdminController controller = context.getController("admin");
         final IBook book = controller.getSelectedBook();
         if (book == null) return;
         setVisible(true);
+        /* Broken currently
         fields.get("title").setText(book.getTitle());
         fields.get("authors").setText(book.getAuthors().stream()
                 .map(BookMetadata::getValue)
@@ -109,6 +112,7 @@ public class AdminBookPreview extends AppPanel {
                 .orElse("Unknown Genre"));
         fields.get("section").setText(book.getSection().getValue());
         fields.get("price").setText("$" + book.getPrice());
+        */
     }
 
     /* TODO: Delete and Update Buttons

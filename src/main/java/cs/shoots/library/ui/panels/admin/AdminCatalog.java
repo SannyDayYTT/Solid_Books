@@ -15,7 +15,7 @@ public class AdminCatalog extends DividedPanel
     public void onCreate(AppContext context) {
         setNavigationPanel(new AppBar());
         setAppBar(new HomeAppBar());
-        JScrollPane panel = new JScrollPane(new HomeBooks(context));
+        JScrollPane panel = new JScrollPane(new HomeBooks());
         panel.getVerticalScrollBar().setUnitIncrement(100);
         addDividedElement(panel, 2.0 / 3);
         addDividedElement(new AdminBookPreview(), 1.0 / 3);
