@@ -25,7 +25,12 @@ public class AdminControlPanel extends JPanel {
         layout.setAutoCreateGaps(true);
         layout.setAutoCreateContainerGaps(true);
 
-		vGroup.addGroup( layout.createSequentialGroup()
+
+        GroupLayout.ParallelGroup verticalGroup = layout.createParallelGroup();
+        GroupLayout.SequentialGroup horizontalGroup = layout.createSequentialGroup();
+
+		
+		verticalGroup.addGroup( layout.createSequentialGroup()
 			.addGroup(layout.createParallelGroup(GroupLayout.Alignment.CENTER)
 				.addComponent(bookCatalog    ,10 ,20 ,50)
 				.addComponent(addSection     ,10 ,20 ,50)
@@ -39,7 +44,7 @@ public class AdminControlPanel extends JPanel {
 			.addComponent(line2)
 		);
 		
-		hGroup.addGroup( layout.createParallelGroup()
+		horizontalGroup.addGroup( layout.createParallelGroup()
 			.addGroup(layout.createSequentialGroup()
 				.addComponent(bookCatalog   ,20 ,150 ,300)
 				.addComponent(addSection    ,20 ,150 ,300)
@@ -53,8 +58,8 @@ public class AdminControlPanel extends JPanel {
 			.addComponent(line2)
 		);
 		
-		layout.setHorizontalGroup(hGroup);
-		layout.setVerticalGroup(vGroup);
+		layout.setHorizontalGroup(horizontalGroup);
+		layout.setVerticalGroup(verticalGroup);
 		this.setLayout(layout);
 	}
 }
