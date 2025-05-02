@@ -5,15 +5,28 @@ import java.sql.SQLException;
 
 public interface IOperations {
 
-    void read(Connection connection);
+    default void read(Connection connection) throws SQLException {
+        throw new UnsupportedOperationException("Unsupported operation");
+    }
 
-    void create();
+    default void create() {
+        throw new UnsupportedOperationException("Unsupported operation");
+    }
 
-    void update();
+    default void update() {
+        throw new UnsupportedOperationException("Unsupported operation");
+    }
 
-    void delete();
+    default void delete() {
+        throw new UnsupportedOperationException("Unsupported operation");
+    }
 
-    boolean isDeleted();
+    default boolean isDeleted() {
+        throw new UnsupportedOperationException("Unsupported operation");
+    }
 
-    boolean isCreated();
+    default boolean isCreated() {
+        throw new UnsupportedOperationException("Unsupported operation");
+    }
+
 }

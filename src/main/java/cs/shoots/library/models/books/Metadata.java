@@ -1,8 +1,8 @@
-package cs.shoots.library.models;
+package cs.shoots.library.models.books;
 
 import cs.shoots.library.enums.MetadataType;
 
-public class BookMetadata {
+public class Metadata {
 
     private final int id;
 
@@ -10,7 +10,7 @@ public class BookMetadata {
 
     private String value;
 
-    public BookMetadata(MetadataType type, int id, String value) {
+    public Metadata(MetadataType type, int id, String value) {
         this.type = type;
         this.id = id;
         this.value = value;

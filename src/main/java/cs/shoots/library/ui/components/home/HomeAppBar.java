@@ -1,9 +1,11 @@
 package cs.shoots.library.ui.components.home;
 
 import cs.shoots.library.AppContext;
+import cs.shoots.library.controllers.BookController;
 import cs.shoots.library.controllers.MetadataController;
+import cs.shoots.library.enums.BookFilter;
 import cs.shoots.library.enums.MetadataType;
-import cs.shoots.library.models.BookMetadata;
+import cs.shoots.library.models.books.Metadata;
 import cs.shoots.library.ui.components.common.AppButton;
 import cs.shoots.library.ui.components.common.AppDialog;
 import cs.shoots.library.utils.AppPanel;
@@ -18,12 +20,11 @@ public class HomeAppBar extends AppPanel {
     public void onCreate(AppContext context) {
         setBorder(new MatteBorder(2, 0, 2, 0, Color.BLACK));
         final GroupLayout layout = new GroupLayout(this);
-        AppButton genreSelection = new AppButton("Genres", () -> showDialog(MetadataType.GENRE));
-        AppButton selectionSelection = new AppButton("Sections", () -> showDialog(MetadataType.SECTION));
-        AppButton newArrival = new AppButton("New Arrivals", () -> {
-        });
-        AppButton bestSellers = new AppButton("Best Sellers", () -> {
-        });
+        final BookController controller = getController("books");
+        AppButton genreSelection = new AppButton("Genres", () -> showDialog("Genre Selection", MetadataType.GENRE));
+        AppButton selectionSelection = new AppButton("Sections", () -> showDialog("Section Selection", MetadataType.SECTION));
+        AppButton newArrival = new AppButton("New Arrivals", () -> updateFilter(BookFilter.NEW_ARRIVALS));
+        AppButton bestSellers = new AppButton("Best Sellers", () -> updateFilter(BookFilter.POPULAR));
 
         layout.setAutoCreateContainerGaps(true);
         layout.setAutoCreateGaps(true);
@@ -34,12 +35,24 @@ public class HomeAppBar extends AppPanel {
         setLayout(layout);
     }
 
-    private void showDialog(MetadataType type) {
-        final MetadataController controller = getController("metadata");
+    private void updateFilter(BookFilter filter) {
+        final BookController controller = getController("books");
+        controller.setFilter(filter);
+        controller.updateBooks();
+    }
 
-        AppDialog.showDialog("Genre Selection", controller.getMetadata(type), BookMetadata::get, selectedItems -> {
-            // Handle the selected items
-            System.out.println("Selected genres: " + selectedItems);
+    private void showDialog(String title, MetadataType type) {
+        final MetadataController metadataController = getController("metadata");
+        final BookController bookController = getController("books");
+
+        AppDialog.showDialog(title, metadataController.getMetadata(type), type == MetadataType.GENRE, Metadata::get, selectedItems -> {
+            bookController.setFilter(BookFilter.ALL);
+            if (type == MetadataType.GENRE) {
+                bookController.setGenreFilters(selectedItems);
+            } else {
+                bookController.setSectionFilter(selectedItems.stream().findFirst().orElse(null));
+            }
+            bookController.updateBooks();
         });
     }
 }

@@ -2,26 +2,22 @@ package cs.shoots.library.controllers;
 
 import cs.shoots.library.AppContext;
 import cs.shoots.library.enums.MetadataType;
-import cs.shoots.library.models.BookMetadata;
+import cs.shoots.library.models.books.BookMetadata;
+import cs.shoots.library.models.books.Metadata;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 
 public class MetadataController extends AppController {
 
-    private final Map<MetadataType, List<BookMetadata>> metadataMap = new HashMap<>();
+    private final Map<MetadataType, List<Metadata>> metadataMap = MetadataType.newMetadataMap(false);
 
     public MetadataController(AppContext context) {
         super(context);
-        for (MetadataType value : MetadataType.values()) {
-            metadataMap.put(value, new ArrayList<>());
-        }
     }
 
     public void loadMetadata() {
@@ -29,12 +25,12 @@ public class MetadataController extends AppController {
 
         for (MetadataType value : MetadataType.values()) {
             try (
-                    PreparedStatement statement = connection.prepareStatement("SELECT * FROM " + value.tableName);
+                    PreparedStatement statement = connection.prepareStatement("SELECT * FROM `%s`".formatted(value.tableName));
                     ResultSet resultSet = statement.executeQuery()
             ) {
-                List<BookMetadata> metadataList = metadataMap.get(value);
+                List<Metadata> metadataList = metadataMap.get(value);
                 while (resultSet.next()) {
-                    final BookMetadata metadata = new BookMetadata(
+                    final Metadata metadata = new Metadata(
                             value,
                             resultSet.getInt("id"),
                             resultSet.getString("name")
@@ -48,7 +44,19 @@ public class MetadataController extends AppController {
         }
     }
 
-    public List<BookMetadata> getMetadata(MetadataType type) {
+    public List<Metadata> getMetadata(MetadataType type) {
         return metadataMap.get(type);
+    }
+
+    public Metadata getMetadataByID(MetadataType metadataType, int id) {
+        return getMetadata(metadataType).stream().filter(metadata -> metadata.getId() == id).findFirst().orElse(null);
+    }
+
+    public void addMetadata(BookMetadata bookMetadata) {
+
+    }
+
+    public void removeMetadata(BookMetadata bookMetadata) {
+
     }
 }
