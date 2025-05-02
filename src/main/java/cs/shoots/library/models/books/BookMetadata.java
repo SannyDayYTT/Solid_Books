@@ -7,6 +7,8 @@ import cs.shoots.library.enums.OperationType;
 import cs.shoots.library.models.interfaces.IBook;
 import cs.shoots.library.utils.interfaces.IOperations;
 
+import java.sql.Connection;
+
 public class BookMetadata implements IOperations {
 
     private final MetadataType type;
@@ -37,7 +39,7 @@ public class BookMetadata implements IOperations {
     }
 
     @Override
-    public void create() {
+    public void create(Connection connection) {
         if (operationType == OperationType.CREATE) return;
         final AppContext context = AppContext.getContext();
         final MetadataController controller = context.getController("metadata");
@@ -46,9 +48,8 @@ public class BookMetadata implements IOperations {
     }
 
     @Override
-    public void delete() {
+    public void delete(Connection connection) {
         if (operationType == OperationType.DELETE) return;
-
         final AppContext context = AppContext.getContext();
         final MetadataController controller = context.getController("metadata");
         controller.removeMetadata(this);

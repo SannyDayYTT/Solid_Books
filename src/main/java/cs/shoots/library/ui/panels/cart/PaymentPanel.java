@@ -1,7 +1,9 @@
-package cs.shoots.library.ui.panels;
+package cs.shoots.library.ui.panels.cart;
 
 import cs.shoots.library.AppContext;
+import cs.shoots.library.ui.components.cart.PaymentFooter;
 import cs.shoots.library.ui.components.common.DividedPanel;
+import cs.shoots.library.ui.components.common.NormalAppBar;
 
 import javax.swing.*;
 import javax.swing.border.Border;
@@ -31,12 +33,7 @@ public class PaymentPanel extends DividedPanel {
         Font entryFont = new Font("Segoe UI This", Font.BOLD, 18);
         Font titleFont = new Font("Segoe UI This", Font.PLAIN, 10);
 
-        ActionListener radioButtonAL = new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                radioButtonClicked(e);
-            }
-        };
+        ActionListener radioButtonAL = this::radioButtonClicked;
 
         Icon codIcon = new ImageIcon(Objects.requireNonNull(getClass().getClassLoader().getResource("cashIcon.png")));
         JLabel codLabel = new JLabel("COD (Cash on Delivery)", codIcon, SwingConstants.RIGHT);
@@ -137,6 +134,10 @@ public class PaymentPanel extends DividedPanel {
 
         panel.setLayout(layout);
 
+        NormalAppBar appBar = new NormalAppBar();
+        appBar.setBackListener(() -> context.switchPanel("cart"));
+        setAppBar(appBar);
+        setFooter(new PaymentFooter());
         addEmptyDividedElement(1);
         addDividedElement(panel, 2);
         addEmptyDividedElement(1);

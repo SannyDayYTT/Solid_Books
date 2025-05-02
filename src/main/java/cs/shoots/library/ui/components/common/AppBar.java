@@ -1,18 +1,22 @@
 package cs.shoots.library.ui.components.common;
 
+import cs.shoots.library.AppContext;
+import cs.shoots.library.utils.AppPanel;
+
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
 
-public class AppBar extends JPanel {
+public class AppBar extends AppPanel {
 
-    public AppBar() {
+    @Override
+    public void onCreate(AppContext context) {
         final GroupLayout layout = new GroupLayout(this);
 
         AppIcon icon = new AppIcon("logo_solid_books.png", 64, 40);
 
         AppIcon homeIcon = new AppIcon("home.png", 40, 40);
-        AppIcon shoppingCart = new AppIcon("cart.png", 40, 40);
+        AppIcon shoppingCart = new AppIcon("cart.png", 40, 40, () -> context.switchPanel("cart"));
         AppIcon userProfile = new AppIcon("user.png", 40, 40);
 
         JTextField textField = new JTextField(100);

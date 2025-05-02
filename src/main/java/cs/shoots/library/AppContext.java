@@ -3,6 +3,7 @@ package cs.shoots.library;
 import cs.shoots.library.config.AppConfig;
 import cs.shoots.library.controllers.*;
 import cs.shoots.library.databases.AppDatabase;
+import cs.shoots.library.models.users.User;
 import cs.shoots.library.utils.interfaces.AppFrame;
 
 import java.io.IOException;
@@ -24,11 +25,12 @@ public class AppContext {
             "contributors", new ContributorsController(this),
             "books", new BookController(this),
             "metadata", new MetadataController(this),
-            "auth", new AuthController(this)
+            "auth", new AuthController(this),
+            "cart", new CartController(this)
     );
 
-    // ALl the controllers
     private AppFrame appFrame;
+    private User user;
 
     public static AppContext getContext() {
         return context;
@@ -86,5 +88,13 @@ public class AppContext {
             controller.onClose();
         }
         appDatabase.close();
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 }

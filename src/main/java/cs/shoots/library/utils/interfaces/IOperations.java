@@ -9,7 +9,7 @@ public interface IOperations {
         throw new UnsupportedOperationException("Unsupported operation");
     }
 
-    default void create() {
+    default void create(Connection connection) throws SQLException {
         throw new UnsupportedOperationException("Unsupported operation");
     }
 
@@ -17,7 +17,7 @@ public interface IOperations {
         throw new UnsupportedOperationException("Unsupported operation");
     }
 
-    default void delete() {
+    default void delete(Connection connection) throws SQLException {
         throw new UnsupportedOperationException("Unsupported operation");
     }
 

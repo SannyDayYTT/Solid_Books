@@ -23,7 +23,7 @@ public class Book implements IBook {
     private double price;
     private int quantity;
     private int pages;
-    private OperationType operationType;
+    private final OperationType operationType;
     private Date publishedAt;
     private Metadata publisher;
     private Metadata section;
@@ -81,7 +81,7 @@ public class Book implements IBook {
     public void addMetadata(Metadata metadata) {
         if (hasMetadata(metadata)) return;
         BookMetadata bookMetadata = new BookMetadata(this, metadata);
-        bookMetadata.create();
+        bookMetadata.create(AppContext.getContext().getDatabase().getConnection());
         this.metadataMap.get(metadata.getType()).add(bookMetadata);
     }
 
@@ -89,7 +89,7 @@ public class Book implements IBook {
     public void removeMetadata(Metadata metadata) {
         metadataMap.get(metadata.getType()).removeIf(bookMetadata -> {
             if (bookMetadata.getMetadata().getId() == metadata.getId()) {
-                bookMetadata.delete();
+                bookMetadata.delete(AppContext.getContext().getDatabase().getConnection());
                 return true;
             }
             return false;
@@ -127,7 +127,7 @@ public class Book implements IBook {
         for (MetadataType value : MetadataType.values()) {
             if (value.relationTableName == null) continue;
             try (
-                    PreparedStatement statement = connection.prepareStatement("SELECT * FROM `%s` WHERE `book_id` = ?".formatted(value.relationTableName));
+                    PreparedStatement statement = connection.prepareStatement("SELECT * FROM `%s` WHERE `book_id` = ?".formatted(value.relationTableName))
             ) {
                 statement.setInt(1, id);
                 ResultSet resultSet = statement.executeQuery();
