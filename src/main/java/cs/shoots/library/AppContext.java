@@ -23,6 +23,7 @@ public class AppContext {
             "home", new HomeController(this),
             "contributors", new ContributorsController(this),
             "books", new BookController(this),
+            "metadata", new MetadataController(this),
             "auth", new AuthController(this)
     );
 
@@ -43,6 +44,11 @@ public class AppContext {
         System.out.println("Initializing database...");
 
         appDatabase.loadDatabase();
+
+        final MetadataController controller = getController("metadata");
+        System.out.println("Loading metadata...");
+        controller.loadMetadata();
+        System.out.println("Metadata loaded successfully.");
 
         System.out.println("Database initialized successfully.");
     }

@@ -95,15 +95,15 @@ public class HomeBookPreview extends AppPanel {
         setVisible(true);
         labels.get("title").setText(book.getTitle());
         labels.get("authors").setText(book.getAuthors().stream()
-                .map(BookMetadata::getValue)
+                .map(BookMetadata::get)
                 .reduce((a, b) -> a + ", " + b)
                 .orElse("Unknown Author"));
         labels.get("edition").setText("book.getEdition()");
         labels.get("genres").setText(book.getGenres().stream()
-                .map(BookMetadata::getValue)
+                .map(BookMetadata::get)
                 .reduce((a, b) -> a + ", " + b)
                 .orElse("Unknown Genre"));
-        labels.get("section").setText(book.getSection().getValue());
+        labels.get("section").setText(book.getSection().get());
         labels.get("price").setText("$" + book.getPrice());
     }
 
@@ -135,4 +135,5 @@ public class HomeBookPreview extends AppPanel {
         labels.put(prefix.toLowerCase(), label);
         return panel;
     }
+
 }

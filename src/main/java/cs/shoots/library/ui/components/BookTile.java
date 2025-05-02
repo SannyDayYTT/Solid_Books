@@ -28,7 +28,7 @@ public class BookTile extends JPanel {
         final AppIcon icon = new AppIcon("book64.png", 48, 64);
         final JLabel title = new JLabel(book.getTitle());
         final JLabel authors = new JLabel(book.getAuthors().stream()
-                .map(BookMetadata::getValue)
+                .map(BookMetadata::get)
                 .reduce((a, b) -> a + ", " + b)
                 .orElse("Unknown Author"));
         final JLabel price = new JLabel("$" + book.getPrice());
