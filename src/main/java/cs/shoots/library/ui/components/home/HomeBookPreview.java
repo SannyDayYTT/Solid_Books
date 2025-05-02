@@ -44,7 +44,7 @@ public class HomeBookPreview extends AppPanel {
         final JPanel genres = createLabel("Genres");
         final JPanel language = createLabel("Languages");
         final JPanel section = createLabel("Section");
-        final JPanel isbn = createLabel("codes");
+//        final JPanel isbn = createLabel("codes");
         final AppButton rentButton = new AppButton("Rent This Book", () -> addItem(CartItemType.RENT));
         final AppButton buyButton = new AppButton("Buy This Book", () -> addItem(CartItemType.BUY));
 
@@ -60,7 +60,7 @@ public class HomeBookPreview extends AppPanel {
                 .addComponent(genres)
                 .addComponent(language)
                 .addComponent(section)
-                .addComponent(isbn)
+//                .addComponent(isbn)
                 .addComponent(price);
 
         // buttons
@@ -78,7 +78,7 @@ public class HomeBookPreview extends AppPanel {
                 .addComponent(genres, 0, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(language, 0, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(section, 0, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(isbn, 0, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+//                .addComponent(isbn, 0, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(price, 0, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE);
 
         // buttons

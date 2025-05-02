@@ -81,7 +81,7 @@ public class Book implements IBook {
     public void addMetadata(Metadata metadata) {
         if (hasMetadata(metadata)) return;
         BookMetadata bookMetadata = new BookMetadata(this, metadata);
-        bookMetadata.create();
+        bookMetadata.create(AppContext.getContext().getDatabase().getConnection());
         this.metadataMap.get(metadata.getType()).add(bookMetadata);
     }
 
@@ -89,7 +89,7 @@ public class Book implements IBook {
     public void removeMetadata(Metadata metadata) {
         metadataMap.get(metadata.getType()).removeIf(bookMetadata -> {
             if (bookMetadata.getMetadata().getId() == metadata.getId()) {
-                bookMetadata.delete();
+                bookMetadata.delete(AppContext.getContext().getDatabase().getConnection());
                 return true;
             }
             return false;

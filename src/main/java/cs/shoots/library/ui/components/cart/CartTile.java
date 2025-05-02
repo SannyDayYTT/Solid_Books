@@ -65,7 +65,7 @@ public class CartTile extends AppPanel {
             extra.setText("Price: $" + book.getPrice());
         } else if (item.type() == CartItemType.RENT) {
             String format = AppConstants.DATE_FORMAT.format(new Date(System.currentTimeMillis() + TimeUnit.DAYS.toMillis(7)));
-            extra.setText("Return date: " + format);
+            extra.setText("Due date: " + format);
         }
 
         verticalInformationGroup.addComponent(title)

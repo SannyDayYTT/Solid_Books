@@ -14,7 +14,6 @@ import java.util.Base64;
 import java.util.Date;
 
 public abstract class User implements IUser {
-    public static User CURRENT_USER = null;
     private final Date createdAt;
     private final String email;
     private final String password;
@@ -93,13 +92,9 @@ public abstract class User implements IUser {
     }
 
     @Override
-    public void create() {
+    public void create(Connection connection) {
         if (operationType != OperationType.CREATE)
             throw new UnsupportedOperationException("User already exists");
-        final AppContext appContext = AppContext.getContext();
-        final AppDatabase appDatabase = appContext.getDatabase();
-
-        Connection connection = appDatabase.getConnection();
         try (PreparedStatement preparedStatement = connection.prepareStatement("INSERT INTO `users` (`name`, `email`, `password`, `role`) VALUES (?, ?, ?, ?);", Statement.RETURN_GENERATED_KEYS)) {
             preparedStatement.setString(1, name);
             preparedStatement.setString(2, email.toLowerCase());
@@ -136,7 +131,7 @@ public abstract class User implements IUser {
     }
 
     @Override
-    public void delete() {
+    public void delete(Connection connection) {
         if (operationType == OperationType.DELETE)
             throw new UnsupportedOperationException("User has been deleted");
         operationType = OperationType.DELETE;

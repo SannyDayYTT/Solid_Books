@@ -3,12 +3,15 @@ package cs.shoots.library.ui.components.cart;
 import cs.shoots.library.AppContext;
 import cs.shoots.library.controllers.CartController;
 import cs.shoots.library.enums.CartItemType;
+import cs.shoots.library.models.cart.CartItem;
 import cs.shoots.library.ui.components.common.AppButton;
 import cs.shoots.library.utils.AppPanel;
+import cs.shoots.library.utils.interfaces.AppFrame;
 
 import javax.swing.*;
 import javax.swing.border.MatteBorder;
 import java.awt.*;
+import java.util.List;
 
 public class CartFooter extends AppPanel {
 
@@ -17,7 +20,7 @@ public class CartFooter extends AppPanel {
     @Override
     public void onCreate(AppContext context) {
         final CartController controller = getController("cart");
-        final JButton checkoutButton = new JButton("Pay");
+        final JButton checkoutButton = new AppButton("Pay", () -> this.checkout(controller));
         controller.addUpdateCallback(() -> rebuild(context));
 
         final JButton clearButton = new AppButton("Clear Cart", () -> {
@@ -39,6 +42,23 @@ public class CartFooter extends AppPanel {
         setLayout(new FlowLayout(FlowLayout.TRAILING));
         setBorder(new MatteBorder(2, 0, 0, 0, Color.LIGHT_GRAY));
     }
+
+    private void checkout(CartController controller) {
+        List<CartItem> items = controller.getItems();
+        if (items.isEmpty()) {
+            AppFrame.showError("Cart is empty");
+            return;
+        }
+        boolean hasBuyItems = items.stream()
+                .anyMatch(cartItem -> cartItem.type() == CartItemType.BUY);
+        if (!hasBuyItems) {
+            controller.processPayment();
+            getContext().switchPanel("home");
+            return;
+        }
+        getContext().switchPanel("payment");
+    }
+
 
     private void updatePriceLabel() {
         final CartController controller = getController("cart");

@@ -6,7 +6,7 @@ import cs.shoots.library.enums.UserType;
 import cs.shoots.library.models.users.User;
 import cs.shoots.library.ui.panels.ContributorsPanel;
 import cs.shoots.library.ui.panels.HomePanel;
-import cs.shoots.library.ui.panels.PaymentPanel;
+import cs.shoots.library.ui.panels.cart.PaymentPanel;
 import cs.shoots.library.ui.panels.auth.LoginPanel;
 import cs.shoots.library.ui.panels.auth.RegisterPanel;
 import cs.shoots.library.ui.panels.cart.CartPanel;
@@ -50,7 +50,7 @@ public class MainFrame extends JFrame implements AppFrame {
 
         context.<AuthController>getController("auth").login("saleh@alashoor.dev", "ssh1212");
 
-        User user = User.CURRENT_USER;
+        User user = context.getUser();
         if (user != null) {
             if (user.getType() == UserType.LIBRARIAN) {
                 // Set the screen to contributors panel

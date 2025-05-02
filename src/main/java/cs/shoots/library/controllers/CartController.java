@@ -4,6 +4,7 @@ import cs.shoots.library.AppContext;
 import cs.shoots.library.enums.CartItemType;
 import cs.shoots.library.models.cart.CartItem;
 import cs.shoots.library.models.interfaces.IBook;
+import cs.shoots.library.models.orders.Order;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -53,5 +54,11 @@ public class CartController extends AppController {
 
     public void clearUpdateCallbacks() {
         onUpdateCallbacks.clear();
+    }
+
+    public void processPayment() {
+        final Order order = Order.fromCheckout(itemList);
+        itemList.clear();
+        order.create(getConnection());
     }
 }

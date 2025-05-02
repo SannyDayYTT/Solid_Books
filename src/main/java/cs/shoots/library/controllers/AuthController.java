@@ -29,7 +29,7 @@ public class AuthController extends AppController {
                 // User found, proceed with login
                 User currentUser = User.fromResultSet(resultSet);
                 currentUser.read(connection);
-                User.CURRENT_USER = currentUser;
+                context.setUser(currentUser);
             } else {
                 throw new IllegalStateException("Invalid email or password");
             }
@@ -49,8 +49,8 @@ public class AuthController extends AppController {
 
         final User user = new Customer(name, email, password);
         try {
-            user.create();
-            User.CURRENT_USER = user;
+            user.create(getConnection());
+            context.setUser(user);
         } catch (Exception e) {
             throw new IllegalStateException("Error during registration: " + e.getMessage());
         }
