@@ -30,7 +30,7 @@ public class BookController extends AppController {
         final MetadataController metadataController = context.getController("metadata");
         final Connection connection = getConnection();
         String query = buildQuery();
-        try (PreparedStatement statement = connection.prepareStatement(query); ResultSet resultSet = statement.executeQuery();) {
+        try (PreparedStatement statement = connection.prepareStatement(query); ResultSet resultSet = statement.executeQuery()) {
             while (resultSet.next()) {
                 final IBook book = new Book(resultSet, metadataController);
                 book.read(connection);

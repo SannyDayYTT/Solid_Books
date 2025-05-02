@@ -23,7 +23,7 @@ public class Book implements IBook {
     private double price;
     private int quantity;
     private int pages;
-    private OperationType operationType;
+    private final OperationType operationType;
     private Date publishedAt;
     private Metadata publisher;
     private Metadata section;
@@ -127,7 +127,7 @@ public class Book implements IBook {
         for (MetadataType value : MetadataType.values()) {
             if (value.relationTableName == null) continue;
             try (
-                    PreparedStatement statement = connection.prepareStatement("SELECT * FROM `%s` WHERE `book_id` = ?".formatted(value.relationTableName));
+                    PreparedStatement statement = connection.prepareStatement("SELECT * FROM `%s` WHERE `book_id` = ?".formatted(value.relationTableName))
             ) {
                 statement.setInt(1, id);
                 ResultSet resultSet = statement.executeQuery();

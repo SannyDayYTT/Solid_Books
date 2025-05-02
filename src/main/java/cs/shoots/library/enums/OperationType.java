@@ -5,5 +5,4 @@ public enum OperationType {
     UPDATE,
     DELETE,
     EXISTS,
-    ;
 }
