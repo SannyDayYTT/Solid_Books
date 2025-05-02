@@ -1,13 +1,16 @@
 package cs.shoots.library.ui.components.home;
 
 import cs.shoots.library.AppContext;
+import cs.shoots.library.controllers.CartController;
 import cs.shoots.library.controllers.HomeController;
+import cs.shoots.library.enums.CartItemType;
 import cs.shoots.library.enums.MetadataType;
 import cs.shoots.library.models.books.Metadata;
 import cs.shoots.library.models.interfaces.IBook;
 import cs.shoots.library.ui.components.common.AppButton;
 import cs.shoots.library.ui.components.common.AppIcon;
 import cs.shoots.library.utils.AppPanel;
+import cs.shoots.library.utils.interfaces.AppFrame;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -42,8 +45,8 @@ public class HomeBookPreview extends AppPanel {
         final JPanel language = createLabel("Languages");
         final JPanel section = createLabel("Section");
         final JPanel isbn = createLabel("codes");
-        final AppButton rentButton = new AppButton("Rent This Book", this::rentBook);
-        final AppButton buyButton = new AppButton("Buy This Book", this::buyBook);
+        final AppButton rentButton = new AppButton("Rent This Book", () -> addItem(CartItemType.RENT));
+        final AppButton buyButton = new AppButton("Buy This Book", () -> addItem(CartItemType.BUY));
 
 
         layout.setAutoCreateGaps(true);
@@ -93,7 +96,7 @@ public class HomeBookPreview extends AppPanel {
 
     @Override
     public void onRebuild(AppContext context) {
-        final HomeController controller = context.getController("home");
+        final HomeController controller = getController("home");
         final IBook book = controller.getSelectedBook();
         if (book == null) return;
         setVisible(true);
@@ -115,14 +118,16 @@ public class HomeBookPreview extends AppPanel {
         labels.get("price").setText("$" + book.getPrice());
     }
 
-    private void rentBook() {
-        // Handle rent button click
-        System.out.println("Rent button clicked");
-    }
-
-    private void buyBook() {
-        // Handle buy button click
-        System.out.println("Buy button clicked");
+    private void addItem(CartItemType type) {
+        final CartController cartController = getController("cart");
+        final HomeController controller = getController("home");
+        final IBook book = controller.getSelectedBook();
+        try {
+            cartController.addItem(book, type);
+            AppFrame.showInfo("Item added to cart");
+        } catch (IllegalArgumentException e) {
+            AppFrame.showError(e.getMessage());
+        }
     }
 
     public JPanel createLabel(String prefix) {

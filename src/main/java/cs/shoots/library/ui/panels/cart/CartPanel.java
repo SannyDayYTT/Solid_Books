@@ -1,6 +1,7 @@
 package cs.shoots.library.ui.panels.cart;
 
 import cs.shoots.library.AppContext;
+import cs.shoots.library.controllers.CartController;
 import cs.shoots.library.ui.components.cart.CartBooks;
 import cs.shoots.library.ui.components.cart.CartFooter;
 import cs.shoots.library.ui.components.common.DividedPanel;
@@ -26,5 +27,11 @@ public class CartPanel extends DividedPanel {
         addDividedElement(panel, 10);
         setFooter(new CartFooter());
         super.onCreate(context);
+    }
+
+    @Override
+    public void onDestroy(AppContext context) {
+        CartController controller = getController("cart");
+        controller.clearUpdateCallbacks();
     }
 }

@@ -1,6 +1,10 @@
 package cs.shoots.library.utils;
 
+import java.text.SimpleDateFormat;
+
 public class AppConstants {
+
+    public static final SimpleDateFormat DATE_FORMAT = new SimpleDateFormat("dd/MM/yyyy");
 
     public static final String RESOURCE_CONFIG_PATH = "config.yaml";
 

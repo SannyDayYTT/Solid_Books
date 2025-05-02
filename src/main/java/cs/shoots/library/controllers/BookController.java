@@ -51,7 +51,7 @@ public class BookController extends AppController {
 
             if (genreFilters != null && !genreFilters.isEmpty()) {
                 final String genres = genreFilters.stream().map(metadata -> String.valueOf(metadata.getId())).collect(Collectors.joining(","));
-                query = "SELECT * FROM `books` LEFT JOIN `book_genres` ON `books`.id = `book_genres`.book_id WHERE `book_genres`.genre_id IN (%s)".formatted(genres);
+                query = "SELECT * FROM `books` LEFT JOIN `book_genres` ON `books`.id = `book_genres`.`book_id` WHERE `book_genres`.`genre_id` IN (%s)".formatted(genres);
             }
         }
 

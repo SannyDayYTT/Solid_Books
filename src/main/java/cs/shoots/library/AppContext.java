@@ -24,7 +24,8 @@ public class AppContext {
             "contributors", new ContributorsController(this),
             "books", new BookController(this),
             "metadata", new MetadataController(this),
-            "auth", new AuthController(this)
+            "auth", new AuthController(this),
+            "cart", new CartController(this)
     );
 
     // ALl the controllers
