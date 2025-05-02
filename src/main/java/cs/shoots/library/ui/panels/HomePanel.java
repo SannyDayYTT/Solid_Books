@@ -15,7 +15,9 @@ public class HomePanel extends DividedPanel {
     public void onCreate(AppContext context) {
         setNavigationPanel(new AppBar());
         setAppBar(new HomeAppBar());
-        JScrollPane panel = new JScrollPane(new HomeBooks(context));
+        HomeBooks books = new HomeBooks();
+        books.onCreate(context);
+        JScrollPane panel = new JScrollPane(books);
         panel.getVerticalScrollBar().setUnitIncrement(100);
         addDividedElement(panel, 2.0 / 3);
         addDividedElement(new HomeBookPreview(), 1.0 / 3);

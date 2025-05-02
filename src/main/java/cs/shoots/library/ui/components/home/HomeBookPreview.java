@@ -2,7 +2,8 @@ package cs.shoots.library.ui.components.home;
 
 import cs.shoots.library.AppContext;
 import cs.shoots.library.controllers.HomeController;
-import cs.shoots.library.models.BookMetadata;
+import cs.shoots.library.enums.MetadataType;
+import cs.shoots.library.models.books.Metadata;
 import cs.shoots.library.models.interfaces.IBook;
 import cs.shoots.library.ui.components.common.AppButton;
 import cs.shoots.library.ui.components.common.AppIcon;
@@ -38,6 +39,7 @@ public class HomeBookPreview extends AppPanel {
         final JPanel edition = createLabel("Edition");
         final JPanel price = createLabel("Price");
         final JPanel genres = createLabel("Genres");
+        final JPanel language = createLabel("Languages");
         final JPanel section = createLabel("Section");
         final JPanel isbn = createLabel("codes");
         final AppButton rentButton = new AppButton("Rent This Book", this::rentBook);
@@ -53,6 +55,7 @@ public class HomeBookPreview extends AppPanel {
                 .addComponent(edition)
                 .addComponent(author)
                 .addComponent(genres)
+                .addComponent(language)
                 .addComponent(section)
                 .addComponent(isbn)
                 .addComponent(price);
@@ -70,14 +73,15 @@ public class HomeBookPreview extends AppPanel {
                 .addComponent(edition, 0, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(author, 0, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(genres, 0, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(language, 0, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(section, 0, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(isbn, 0, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(price, 0, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE);
 
         // buttons
         buttonHorizontalGroup
-                .addComponent(rentButton, 0, GroupLayout.DEFAULT_SIZE, 200)
-                .addComponent(buyButton, 0, GroupLayout.DEFAULT_SIZE, 200);
+                .addComponent(rentButton, 0, 150, 150)
+                .addComponent(buyButton, 0, 150, 150);
 
         horizontalGroup.addGroup(buttonHorizontalGroup);
 
@@ -94,16 +98,20 @@ public class HomeBookPreview extends AppPanel {
         if (book == null) return;
         setVisible(true);
         labels.get("title").setText(book.getTitle());
-        labels.get("authors").setText(book.getAuthors().stream()
-                .map(BookMetadata::getValue)
+        labels.get("authors").setText(book.getMetadataList(MetadataType.AUTHOR).stream()
+                .map(Metadata::get)
                 .reduce((a, b) -> a + ", " + b)
                 .orElse("Unknown Author"));
-        labels.get("edition").setText("book.getEdition()");
-        labels.get("genres").setText(book.getGenres().stream()
-                .map(BookMetadata::getValue)
+        labels.get("edition").setText(book.getEdition());
+        labels.get("genres").setText(book.getMetadataList(MetadataType.GENRE).stream()
+                .map(Metadata::get)
                 .reduce((a, b) -> a + ", " + b)
                 .orElse("Unknown Genre"));
-        labels.get("section").setText(book.getSection().getValue());
+        labels.get("languages").setText(book.getMetadataList(MetadataType.LANGUAGE).stream()
+                .map(Metadata::get)
+                .reduce((a, b) -> a + ", " + b)
+                .orElse("Unknown Language"));
+        labels.get("section").setText(book.getSection().get());
         labels.get("price").setText("$" + book.getPrice());
     }
 
@@ -135,4 +143,5 @@ public class HomeBookPreview extends AppPanel {
         labels.put(prefix.toLowerCase(), label);
         return panel;
     }
+
 }

@@ -19,7 +19,7 @@ public class ContributorsController extends AppController {
     public List<String> getContributors() {
         final Connection connection = getConnection();
         try (final Statement statement = connection.createStatement()) {
-            final ResultSet result = statement.executeQuery("SELECT name FROM contributors");
+            final ResultSet result = statement.executeQuery("SELECT name FROM `contributors`");
             final List<String> contributors = new ArrayList<>();
 
             while (result.next()) {

@@ -2,7 +2,8 @@ package cs.shoots.library.ui.components;
 
 import cs.shoots.library.AppContext;
 import cs.shoots.library.controllers.HomeController;
-import cs.shoots.library.models.BookMetadata;
+import cs.shoots.library.enums.MetadataType;
+import cs.shoots.library.models.books.Metadata;
 import cs.shoots.library.models.interfaces.IBook;
 import cs.shoots.library.ui.components.common.AppIcon;
 import cs.shoots.library.utils.AppConstants;
@@ -27,8 +28,8 @@ public class BookTile extends JPanel {
 
         final AppIcon icon = new AppIcon("book64.png", 48, 64);
         final JLabel title = new JLabel(book.getTitle());
-        final JLabel authors = new JLabel(book.getAuthors().stream()
-                .map(BookMetadata::getValue)
+        final JLabel authors = new JLabel(book.getMetadataList(MetadataType.AUTHOR).stream()
+                .map(Metadata::get)
                 .reduce((a, b) -> a + ", " + b)
                 .orElse("Unknown Author"));
         final JLabel price = new JLabel("$" + book.getPrice());

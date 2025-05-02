@@ -39,7 +39,7 @@ public abstract class User implements IUser {
         this.operationType = OperationType.EXISTS;
     }
 
-    public static User fromResultSet(ResultSet resultSet) throws java.sql.SQLException {
+    public static User fromResultSet(ResultSet resultSet) throws SQLException {
         final UserType userType = UserType.valueOf(resultSet.getString("role").toUpperCase());
         return switch (userType) {
             case LIBRARIAN -> new Librarian(resultSet);

@@ -14,6 +14,6 @@ public class AppConstants {
 
     // BOOK TILE
 
-    public static final int BOOK_TILE_WIDTH = 224;
+    public static final int BOOK_TILE_WIDTH = 220;
     public static final int BOOK_TILE_HEIGHT = 80;
 }

@@ -1,10 +1,12 @@
 package cs.shoots.library.models.interfaces;
 
-import cs.shoots.library.models.BookMetadata;
+import cs.shoots.library.enums.MetadataType;
+import cs.shoots.library.models.books.Metadata;
+import cs.shoots.library.utils.interfaces.IOperations;
 
 import java.util.List;
 
-public interface IBook {
+public interface IBook extends IOperations {
 
     int getId();
 
@@ -16,19 +18,17 @@ public interface IBook {
 
     void setPrice(double price);
 
-    List<BookMetadata> getAuthors();
+    List<Metadata> getMetadataList(MetadataType type);
 
-    void addAuthor(BookMetadata author);
+    void addMetadata(Metadata metadata);
 
-    void removeAuthor(BookMetadata author);
+    void removeMetadata(Metadata metadata);
 
-    List<BookMetadata> getGenres();
+    boolean hasMetadata(Metadata metadata);
 
-    void addGenre(BookMetadata genre);
+    Metadata getSection();
 
-    void removeGenre(BookMetadata genre);
+    void setSection(Metadata section);
 
-    BookMetadata getSection();
-
-    void setSection(BookMetadata section);
+    String getEdition();
 }

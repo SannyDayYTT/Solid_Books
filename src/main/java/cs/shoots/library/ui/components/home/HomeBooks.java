@@ -6,20 +6,30 @@ import cs.shoots.library.models.interfaces.IBook;
 import cs.shoots.library.ui.components.BookTile;
 import cs.shoots.library.ui.layouts.WrapLayout;
 import cs.shoots.library.utils.AppConstants;
+import cs.shoots.library.utils.AppPanel;
 
-import javax.swing.*;
 import java.awt.*;
 
-public class HomeBooks extends JPanel {
+public class HomeBooks extends AppPanel {
 
-    public HomeBooks(AppContext context) {
+    @Override
+    public void onCreate(AppContext context) {
         setLayout(new WrapLayout(FlowLayout.LEADING, AppConstants.BOOK_TILE_WIDTH, AppConstants.BOOK_TILE_HEIGHT));
 
         final BookController controller = context.getController("books");
+        controller.setUpdateListener(() -> rebuild(context));
 
         for (IBook book : controller.getBooks()) {
             add(new BookTile(book));
         }
     }
 
+    @Override
+    public void onRebuild(AppContext context) {
+        final BookController controller = context.getController("books");
+        removeAll();
+        for (IBook book : controller.getBooks()) {
+            add(new BookTile(book));
+        }
+    }
 }

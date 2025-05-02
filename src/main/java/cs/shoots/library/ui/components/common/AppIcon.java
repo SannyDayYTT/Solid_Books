@@ -27,6 +27,11 @@ public class AppIcon extends JLabel {
     public AppIcon(final String resource, int width, int height, Runnable onClick) {
         this(resource, width, height);
         if (onClick == null) return;
+        setOnClickListener(onClick);
+    }
+
+    public void setOnClickListener(Runnable onClick) {
+        if (onClick == null) return;
         setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {

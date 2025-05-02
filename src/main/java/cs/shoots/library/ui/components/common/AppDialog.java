@@ -8,7 +8,8 @@ import java.util.Map;
 
 public class AppDialog<T> extends JDialog {
 
-    public AppDialog(String title, List<T> items, DialogItemBuilder<T> itemBuilder, DialogItemAction<T> itemAction) {
+
+    public AppDialog(String title, List<T> items, boolean singleSelection, DialogItemBuilder<T> itemBuilder, DialogItemAction<T> itemAction) {
         setTitle(title);
         setSize(300, 200);
         setResizable(false);
@@ -25,7 +26,7 @@ public class AppDialog<T> extends JDialog {
         }
 
         final JList<String> list = new JList<>(titleMap.keySet().toArray(new String[0]));
-        list.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
+        list.setSelectionMode(singleSelection ? ListSelectionModel.SINGLE_SELECTION : ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
 
         // Set the preferred size of the list
         panel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
@@ -36,10 +37,10 @@ public class AppDialog<T> extends JDialog {
 
         okButton.addActionListener(e -> {
             List<String> selectedValues = list.getSelectedValuesList();
-            if (selectedValues.isEmpty()) {
-                JOptionPane.showMessageDialog(AppDialog.this, "Please select at least one item.", "Warning", JOptionPane.WARNING_MESSAGE);
-                return;
-            }
+//            if (selectedValues.isEmpty()) {
+//                JOptionPane.showMessageDialog(AppDialog.this, "Please select at least one item.", "Warning", JOptionPane.WARNING_MESSAGE);
+//                return;
+//            }
 
             final List<T> selectedItems = selectedValues.stream().map(titleMap::get).toList();
             itemAction.onClick(selectedItems);
@@ -51,13 +52,13 @@ public class AppDialog<T> extends JDialog {
 
     }
 
-    public static <T> void showDialog(String title, List<T> items, DialogItemBuilder<T> itemBuilder, DialogItemAction<T> itemAction) {
-        AppDialog<T> dialog = new AppDialog<>(title, items, itemBuilder, itemAction);
+    public static <T> void showDialog(String title, List<T> items, boolean singleSelection, DialogItemBuilder<T> itemBuilder, DialogItemAction<T> itemAction) {
+        AppDialog<T> dialog = new AppDialog<>(title, items, singleSelection, itemBuilder, itemAction);
         dialog.setVisible(true);
     }
 
-    public static void showDialog(String title, List<String> items, DialogItemAction<String> itemAction) {
-        AppDialog<String> dialog = new AppDialog<>(title, items, item -> item, itemAction);
+    public static void showDialog(String title, List<String> items, boolean singleSelection, DialogItemAction<String> itemAction) {
+        AppDialog<String> dialog = new AppDialog<>(title, items, singleSelection, item -> item, itemAction);
         dialog.setVisible(true);
     }
 
