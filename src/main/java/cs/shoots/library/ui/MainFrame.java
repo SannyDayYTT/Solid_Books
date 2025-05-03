@@ -1,10 +1,7 @@
 package cs.shoots.library.ui;
 
 import cs.shoots.library.AppContext;
-import cs.shoots.library.enums.UserType;
-import cs.shoots.library.models.users.User;
 import cs.shoots.library.ui.panels.AdminPanel;
-import cs.shoots.library.ui.panels.ContributorsPanel;
 import cs.shoots.library.ui.panels.HomePanel;
 import cs.shoots.library.ui.panels.UserProfilePanel;
 import cs.shoots.library.ui.panels.admin.AdminCatalogPanel;
@@ -24,7 +21,6 @@ import java.util.Map;
 public class MainFrame extends JFrame implements AppFrame {
 
     private final Map<String, PanelBuilder> panels = Map.of(
-            "contributors", ContributorsPanel::new,
             "home", HomePanel::new,
             "admin", AdminPanel::new,
             "login", LoginPanel::new,
@@ -50,18 +46,6 @@ public class MainFrame extends JFrame implements AppFrame {
         setLocationRelativeTo(null);
 
         context.setFrame(this);
-
-        User user = context.getUser();
-        if (user != null) {
-            if (user.getType() == UserType.LIBRARIAN) {
-                // Set the screen to contributors panel
-                switchPanel("admin");
-            } else {
-                // Set the screen to payment panel
-                switchPanel("home");
-            }
-            return;
-        }
 
         // Set Starting Panel
         switchPanel("login");

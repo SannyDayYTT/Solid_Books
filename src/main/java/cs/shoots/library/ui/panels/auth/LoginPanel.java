@@ -1,6 +1,8 @@
 package cs.shoots.library.ui.panels.auth;
 
 import cs.shoots.library.controllers.AuthController;
+import cs.shoots.library.enums.UserType;
+import cs.shoots.library.models.users.User;
 import cs.shoots.library.utils.interfaces.AppFrame;
 
 public class LoginPanel extends AuthPanel {
@@ -17,8 +19,18 @@ public class LoginPanel extends AuthPanel {
     private void login() {
         final AuthController controller = getController("auth");
         try {
-            controller.login(getText("email"), getText("password"));
-            getContext().switchPanel("home");
+            final User user = controller.login(getText("email"), getText("password"));
+            if (user != null) {
+                System.out.println(user.getType());
+                if (user.getType() == UserType.LIBRARIAN) {
+                    // Set the screen to contributors panel
+                    getContext().switchPanel("admin");
+                } else {
+                    // Set the screen to payment panel
+                    getContext().switchPanel("home");
+                }
+            }
+
             // Handle successful login
         } catch (IllegalStateException e) {
             // Handle login error

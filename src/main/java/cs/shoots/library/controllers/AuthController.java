@@ -14,7 +14,7 @@ public class AuthController extends AppController {
         super(context);
     }
 
-    public void login(@NotNull String email, @NotNull String password) throws IllegalStateException {
+    public User login(@NotNull String email, @NotNull String password) throws IllegalStateException {
         if (email.isEmpty() || password.isEmpty()) {
             throw new IllegalStateException("Email and password cannot be empty");
         }
@@ -30,6 +30,7 @@ public class AuthController extends AppController {
                 User currentUser = User.fromResultSet(resultSet);
                 currentUser.read(connection);
                 context.setUser(currentUser);
+                return currentUser;
             } else {
                 throw new IllegalStateException("Invalid email or password");
             }
