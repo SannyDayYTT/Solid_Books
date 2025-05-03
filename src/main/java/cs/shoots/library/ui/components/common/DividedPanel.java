@@ -4,6 +4,7 @@ import cs.shoots.library.AppContext;
 import cs.shoots.library.utils.AppPanel;
 
 import javax.swing.*;
+import javax.swing.border.MatteBorder;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -60,6 +61,8 @@ public class DividedPanel extends AppPanel {
                 splitPanel.add(dividedElement.panel, constraint);
                 constraint.gridx++;
             }
+
+            splitPanel.setBorder(new MatteBorder(1, 0, 0, 0, Color.BLACK));
             splitPanel.setOpaque(false);
             horizontalParallel.addComponent(splitPanel, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE);
             verticalSequential.addComponent(splitPanel, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE);

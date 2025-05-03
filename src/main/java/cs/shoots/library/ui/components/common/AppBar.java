@@ -15,9 +15,9 @@ public class AppBar extends AppPanel {
 
         AppIcon icon = new AppIcon("logo_solid_books.png", 64, 40);
 
-        AppIcon homeIcon = new AppIcon("home.png", 40, 40);
+        AppIcon homeIcon = new AppIcon("home.png", 40, 40, () -> context.switchPanel("home"));
         AppIcon shoppingCart = new AppIcon("cart.png", 40, 40, () -> context.switchPanel("cart"));
-        AppIcon userProfile = new AppIcon("user.png", 40, 40);
+        AppIcon userProfile = new AppIcon("user.png", 40, 40, () -> context.switchPanel("user"));
 
         JTextField textField = new JTextField(100);
         textField.setMargin(new Insets(0, 10, 0, 10));

@@ -114,7 +114,7 @@ public class BookController extends AppController {
         book.update(getConnection());
     }
 
-    public void createBook(IBook book)throws SQLException {
+    public void createBook(IBook book) throws SQLException {
         book.create(getConnection());
     }
 }

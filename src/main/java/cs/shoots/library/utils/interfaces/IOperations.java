@@ -13,7 +13,7 @@ public interface IOperations {
         throw new UnsupportedOperationException("Unsupported operation");
     }
 
-    default void update(Connection connection) throws SQLException{
+    default void update(Connection connection) throws SQLException {
         throw new UnsupportedOperationException("Unsupported operation");
     }
 

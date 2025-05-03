@@ -10,7 +10,7 @@ import cs.shoots.library.utils.AppPanel;
 
 import java.awt.*;
 
-public class HomeBooks extends AppPanel {
+public class HomeBookCatalog extends AppPanel {
 
     @Override
     public void onCreate(AppContext context) {

@@ -5,7 +5,7 @@ import cs.shoots.library.ui.components.common.AppBar;
 import cs.shoots.library.ui.components.common.DividedPanel;
 import cs.shoots.library.ui.components.home.HomeAppBar;
 import cs.shoots.library.ui.components.home.HomeBookPreview;
-import cs.shoots.library.ui.components.home.HomeBooks;
+import cs.shoots.library.ui.components.home.HomeBookCatalog;
 
 import javax.swing.*;
 
@@ -15,7 +15,7 @@ public class HomePanel extends DividedPanel {
     public void onCreate(AppContext context) {
         setNavigationPanel(new AppBar());
         setAppBar(new HomeAppBar());
-        HomeBooks books = new HomeBooks();
+        HomeBookCatalog books = new HomeBookCatalog();
         books.onCreate(context);
         JScrollPane panel = new JScrollPane(books);
         panel.getVerticalScrollBar().setUnitIncrement(100);

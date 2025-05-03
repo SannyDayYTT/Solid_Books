@@ -7,6 +7,7 @@ import cs.shoots.library.models.users.User;
 import cs.shoots.library.ui.panels.AdminPanel;
 import cs.shoots.library.ui.panels.ContributorsPanel;
 import cs.shoots.library.ui.panels.HomePanel;
+import cs.shoots.library.ui.panels.UserProfilePanel;
 import cs.shoots.library.ui.panels.admin.AdminCatalogPanel;
 import cs.shoots.library.ui.panels.auth.LoginPanel;
 import cs.shoots.library.ui.panels.auth.RegisterPanel;
@@ -31,6 +32,7 @@ public class MainFrame extends JFrame implements AppFrame {
             "register", RegisterPanel::new,
             "payment", PaymentPanel::new,
             "cart", CartPanel::new,
+            "user", UserProfilePanel::new,
             "admin-catalog", AdminCatalogPanel::new
     );
     private AppPanel currentPanel;
@@ -50,7 +52,7 @@ public class MainFrame extends JFrame implements AppFrame {
 
         context.setFrame(this);
 
-        context.<AuthController>getController("auth").login("ssh@alashoor.dev", "ssh1212");
+        context.<AuthController>getController("auth").login("saleh@alashoor.dev", "ssh1212");
 
         User user = context.getUser();
         if (user != null) {
@@ -59,7 +61,7 @@ public class MainFrame extends JFrame implements AppFrame {
                 switchPanel("admin");
             } else {
                 // Set the screen to payment panel
-                switchPanel("home");
+                switchPanel("user");
             }
             return;
         }

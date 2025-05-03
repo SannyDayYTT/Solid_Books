@@ -18,9 +18,8 @@ public class HomeAppBar extends AppPanel {
 
     @Override
     public void onCreate(AppContext context) {
-        setBorder(new MatteBorder(2, 0, 2, 0, Color.BLACK));
+        setBorder(new MatteBorder(1, 0, 0, 0, Color.BLACK));
         final GroupLayout layout = new GroupLayout(this);
-        final BookController controller = getController("books");
         AppButton genreSelection = new AppButton("Genres", () -> showDialog("Genre Selection", MetadataType.GENRE));
         AppButton selectionSelection = new AppButton("Sections", () -> showDialog("Section Selection", MetadataType.SECTION));
         AppButton newArrival = new AppButton("New Arrivals", () -> updateFilter(BookFilter.NEW_ARRIVALS));
