@@ -101,11 +101,11 @@ public class HomeBookPreview extends AppPanel {
         if (book == null) return;
         setVisible(true);
         labels.get("title").setText(book.getTitle());
+        labels.get("edition").setText(book.getEdition());
         labels.get("authors").setText(book.getMetadataList(MetadataType.AUTHOR).stream()
                 .map(Metadata::get)
                 .reduce((a, b) -> a + ", " + b)
                 .orElse("Unknown Author"));
-        labels.get("edition").setText(book.getEdition());
         labels.get("genres").setText(book.getMetadataList(MetadataType.GENRE).stream()
                 .map(Metadata::get)
                 .reduce((a, b) -> a + ", " + b)
@@ -133,7 +133,7 @@ public class HomeBookPreview extends AppPanel {
     public JPanel createLabel(String prefix) {
         JPanel panel = new JPanel();
         JLabel prefixLabel = new JLabel(prefix + ":");
-        JLabel label = new JLabel("");
+        JLabel label = new JLabel();
 
         prefixLabel.setFont(new Font("Arial", Font.BOLD, 14));
         prefixLabel.setForeground(Color.BLACK);

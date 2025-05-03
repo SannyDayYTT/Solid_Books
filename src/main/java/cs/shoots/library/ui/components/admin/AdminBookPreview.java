@@ -2,7 +2,8 @@ package cs.shoots.library.ui.components.admin;
 
 import cs.shoots.library.AppContext;
 import cs.shoots.library.controllers.AdminController;
-import cs.shoots.library.models.books.BookMetadata;
+import cs.shoots.library.enums.MetadataType;
+import cs.shoots.library.models.books.Metadata;
 import cs.shoots.library.models.interfaces.IBook;
 import cs.shoots.library.ui.components.common.AppButton;
 import cs.shoots.library.ui.components.common.AppIcon;
@@ -16,16 +17,12 @@ import java.util.Map;
 
 public class AdminBookPreview extends AppPanel {
 
-    // Add a class like Hassan Suggested instead of whatever I was thinking here
     private final Map<String, JComponent> fields = new HashMap<>();
 
     @Override
     public void onCreate(AppContext context) {
         final AdminController controller = context.getController("admin");
-
         controller.setOnBookPreviewClick(() -> rebuild(context));
-        // TODO: Rebuild on changes in JList Fields
-        // controller.setOnBookPreviewClick(() -> rebuild(context));
 
         final GroupLayout layout = new GroupLayout(this);
 
@@ -37,55 +34,49 @@ public class AdminBookPreview extends AppPanel {
 
         final AppIcon icon = new AppIcon("book128.png", 128, 128);
         final JPanel title = createField("Title");
-        final JPanel author = createField("Authors");
         final JPanel edition = createField("Edition");
         final JPanel price = createField("Price");
-        final JPanel genres = createField("Genres", new AppIcon("edit.png",32,32));
-        final JPanel section = createField("Section", new AppIcon("edit.png",32,32));
-        final JPanel isbn = createField("codes");
-        /*
-        final AppButton rentButton = new AppButton("Rent This Book", this::rentBook);
-        final AppButton buyButton = new AppButton("Buy This Book", this::buyBook);
-        */
-
-
+        final JPanel authors = createField("Authors", () -> System.out.println("Authors"));
+        final JPanel genres = createField("Genres", () -> System.out.println("Genres"));
+        final JPanel section = createField("Section", () -> System.out.println("Section"));
+        final JPanel languages = createField("Languages", () -> System.out.println("Languages"));
+        final AppButton rentButton = new AppButton("Update", () -> {
+        });
+        final AppButton buyButton = new AppButton("Delete", () -> {
+        });
         layout.setAutoCreateGaps(true);
         layout.setAutoCreateContainerGaps(true);
 
-        // information
         verticalGroup.addComponent(icon)
-                .addComponent(title)
-                .addComponent(edition)
-                .addComponent(author)
-                .addComponent(genres)
-                .addComponent(section)
-                .addComponent(isbn)
-                .addComponent(price);
+                .addComponent(title, 30, 30, 30)
+                .addComponent(edition, 30, 30, 30)
+                .addComponent(authors, 30, 30, 30)
+                .addComponent(genres, 30, 30, 30)
+                .addComponent(section, 30, 30, 30)
+                .addComponent(languages, 30, 30, 30)
+                .addComponent(price, 30, 30, 30);
 
-        // buttons
-        /*buttonVerticalGroup
+        buttonVerticalGroup
                 .addComponent(rentButton, GroupLayout.Alignment.LEADING)
                 .addComponent(buyButton, GroupLayout.Alignment.LEADING);
 
         verticalGroup.addGroup(buttonVerticalGroup);
-        */
 
-        // horizontal information
+
         horizontalGroup.addComponent(icon, 0, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(title, 0, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(edition, 0, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(author, 0, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(authors, 0, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(genres, 0, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(section, 0, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(isbn, 0, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(languages, 0, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(price, 0, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE);
 
-        // buttons
-        /*buttonHorizontalGroup
-                .addComponent(rentButton, 0, GroupLayout.DEFAULT_SIZE, 200)
-                .addComponent(buyButton, 0, GroupLayout.DEFAULT_SIZE, 200);
+        buttonHorizontalGroup
+                .addComponent(rentButton, 0, 150, 150)
+                .addComponent(buyButton, 0, 150, 150);
 
-        horizontalGroup.addGroup(buttonHorizontalGroup);*/
+        horizontalGroup.addGroup(buttonHorizontalGroup);
 
         layout.setVerticalGroup(verticalGroup);
         layout.setHorizontalGroup(horizontalGroup);
@@ -99,33 +90,29 @@ public class AdminBookPreview extends AppPanel {
         final IBook book = controller.getSelectedBook();
         if (book == null) return;
         setVisible(true);
-        /* Broken currently
-        fields.get("title").setText(book.getTitle());
-        fields.get("authors").setText(book.getAuthors().stream()
-                .map(BookMetadata::getValue)
-                .reduce((a, b) -> a + ", " + b)
-                .orElse("Unknown Author"));
-        fields.get("edition").setText("book.getEdition()");
-        fields.get("genres").setText(book.getGenres().stream()
-                .map(BookMetadata::getValue)
-                .reduce((a, b) -> a + ", " + b)
-                .orElse("Unknown Genre"));
-        fields.get("section").setText(book.getSection().getValue());
-        fields.get("price").setText("$" + book.getPrice());
-        */
+        getTextField("title").setText(book.getTitle());
+        updateMetadata("authors", book, MetadataType.AUTHOR);
+        updateMetadata("genres", book, MetadataType.GENRE);
+        updateMetadata("languages", book, MetadataType.LANGUAGE);
+        getText("section").setText(book.getSection().get());
+        getTextField("edition").setText(book.getEdition());
+        getTextField("price").setText(String.valueOf(book.getPrice()));
     }
 
-    /* TODO: Delete and Update Buttons
-    private void rentBook() {
-        // Handle rent button click
-        System.out.println("Rent button clicked");
+    private void updateMetadata(String key, IBook book, MetadataType genre) {
+        getText(key).setText(book.getMetadataList(genre).stream()
+                .map(Metadata::get)
+                .reduce((a, b) -> a + ", " + b)
+                .orElse("Unknown " + key));
     }
 
-    private void buyBook() {
-        // Handle buy button click
-        System.out.println("Buy button clicked");
+    private JTextField getTextField(String key) {
+        return (JTextField) fields.get(key);
     }
-    */
+
+    private JLabel getText(String key) {
+        return ((JLabel) fields.get(key));
+    }
 
     public JPanel createField(String prefix) {
         JPanel panel = new JPanel();
@@ -134,41 +121,36 @@ public class AdminBookPreview extends AppPanel {
 
         prefixLabel.setFont(new Font("Arial", Font.BOLD, 14));
         prefixLabel.setForeground(Color.BLACK);
+        prefixLabel.setBorder(new EmptyBorder(0, 0, 0, 5));
+
         field.setFont(new Font("Arial", Font.PLAIN, 12));
         field.setForeground(Color.BLACK);
-        field.setBorder(new EmptyBorder(0, 5, 0, 0));
+        field.setMargin(new Insets(0, 5, 0, 5));
+        fields.put(prefix.toLowerCase(), field);
 
         panel.setLayout(new BoxLayout(panel, BoxLayout.X_AXIS));
         panel.add(prefixLabel);
         panel.add(field);
 
-        fields.put(prefix.toLowerCase(), field);
         return panel;
     }
-    
-    public JPanel createField(String prefix, AppIcon icon) {
+
+    public JPanel createField(String prefix, Runnable action) {
         JPanel panel = new JPanel();
         JLabel prefixLabel = new JLabel(prefix + ":");
-        JLabel label = new JLabel("");
+        JLabel label = new JLabel();
 
         prefixLabel.setFont(new Font("Arial", Font.BOLD, 14));
         prefixLabel.setForeground(Color.BLACK);
         label.setFont(new Font("Arial", Font.PLAIN, 12));
         label.setForeground(Color.BLACK);
-        label.setBorder(new EmptyBorder(0, 5, 0, 0));
-        
-        // TODO: Setter for AppIcon onClick runner, 
-        /* 
-        icon.setOnClick( 
-        	() -> App.showDialog(prefix+ " selection", getMetadata(metedataType.valueof(prefix.toLowerCase()))
-        	)
-        )
-        */
+        label.setBorder(new EmptyBorder(0, 5, 0, 5));
+
 
         panel.setLayout(new BoxLayout(panel, BoxLayout.X_AXIS));
         panel.add(prefixLabel);
         panel.add(label);
-        panel.add(icon);
+        panel.add(new AppIcon("edit.png", 16, 16, action));
 
         fields.put(prefix.toLowerCase(), label);
         return panel;
