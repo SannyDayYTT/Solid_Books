@@ -12,7 +12,7 @@ public abstract class AppController {
         this.context = context;
     }
 
-    public Connection getConnection() {
+    protected Connection getConnection() {
         return context.getDatabase().getConnection();
     }
 

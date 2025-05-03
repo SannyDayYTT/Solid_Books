@@ -4,5 +4,6 @@ public enum OperationType {
     CREATE,
     UPDATE,
     DELETE,
+    DELETED,
     EXISTS,
 }

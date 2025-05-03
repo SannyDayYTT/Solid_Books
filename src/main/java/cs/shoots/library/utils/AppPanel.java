@@ -22,13 +22,13 @@ public abstract class AppPanel extends JPanel {
     }
 
     public final void rebuild(AppContext context) {
+        removeAll();
         onRebuild(context);
         revalidate();
         repaint();
     }
 
     public <T extends AppController> T getController(String controller) {
-        //noinspection unchecked
         return getContext().getController(controller);
     }
 

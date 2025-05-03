@@ -1,15 +1,14 @@
 package cs.shoots.library.models.books;
 
-import cs.shoots.library.AppContext;
-import cs.shoots.library.controllers.MetadataController;
 import cs.shoots.library.enums.MetadataType;
 import cs.shoots.library.enums.OperationType;
 import cs.shoots.library.models.interfaces.IBook;
 import cs.shoots.library.utils.interfaces.IOperations;
 
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 
-public class BookMetadata implements IOperations {
+public class BookMetadata implements IOperations, Cloneable {
 
     private final MetadataType type;
     private final Metadata metadata;
@@ -20,6 +19,7 @@ public class BookMetadata implements IOperations {
         this.book = book;
         this.type = metadata.getType();
         this.metadata = metadata;
+        this.operationType = OperationType.CREATE;
     }
 
     public IBook getBook() {
@@ -38,21 +38,44 @@ public class BookMetadata implements IOperations {
         return operationType;
     }
 
+    public void setOperation(OperationType operationType) {
+        this.operationType = operationType;
+    }
+
     @Override
     public void create(Connection connection) {
-        if (operationType == OperationType.CREATE) return;
-        final AppContext context = AppContext.getContext();
-        final MetadataController controller = context.getController("metadata");
-        controller.addMetadata(this);
-        this.operationType = OperationType.CREATE;
+        if (operationType != OperationType.CREATE) return;
+        try (PreparedStatement statement = connection.prepareStatement("INSERT INTO `%s` (`book_id`, `%s`) VALUES (?, ?)".formatted(type.relationTableName, type.relationColumnName))) {
+            statement.setInt(1, book.getId());
+            statement.setInt(2, metadata.getId());
+            statement.executeUpdate();
+            this.operationType = OperationType.EXISTS;
+        } catch (Exception e) {
+            System.err.println("Error deleting metadata: " + e.getMessage());
+        }
     }
 
     @Override
     public void delete(Connection connection) {
-        if (operationType == OperationType.DELETE) return;
-        final AppContext context = AppContext.getContext();
-        final MetadataController controller = context.getController("metadata");
-        controller.removeMetadata(this);
-        this.operationType = OperationType.DELETE;
+        if (operationType != OperationType.DELETE) return;
+        try (PreparedStatement statement = connection.prepareStatement("DELETE FROM `%s` WHERE `book_id` = ? AND `%s`= ?".formatted(type.relationTableName, type.relationColumnName))) {
+            statement.setInt(1, book.getId());
+            statement.setInt(2, metadata.getId());
+            statement.executeUpdate();
+            this.operationType = OperationType.DELETED;
+        } catch (Exception e) {
+            System.err.println("Error deleting metadata: " + e.getMessage());
+        }
+    }
+
+    @Override
+    public BookMetadata clone() {
+        try {
+            BookMetadata clone = (BookMetadata) super.clone();
+            clone.operationType = OperationType.EXISTS;
+            return clone;
+        } catch (CloneNotSupportedException e) {
+            throw new AssertionError();
+        }
     }
 }

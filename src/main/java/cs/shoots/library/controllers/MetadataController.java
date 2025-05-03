@@ -2,7 +2,6 @@ package cs.shoots.library.controllers;
 
 import cs.shoots.library.AppContext;
 import cs.shoots.library.enums.MetadataType;
-import cs.shoots.library.models.books.BookMetadata;
 import cs.shoots.library.models.books.Metadata;
 
 import java.sql.Connection;
@@ -50,13 +49,5 @@ public class MetadataController extends AppController {
 
     public Metadata getMetadataByID(MetadataType metadataType, int id) {
         return getMetadata(metadataType).stream().filter(metadata -> metadata.getId() == id).findFirst().orElse(null);
-    }
-
-    public void addMetadata(BookMetadata bookMetadata) {
-
-    }
-
-    public void removeMetadata(BookMetadata bookMetadata) {
-
     }
 }

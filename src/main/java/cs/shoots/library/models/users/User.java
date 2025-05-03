@@ -1,7 +1,5 @@
 package cs.shoots.library.models.users;
 
-import cs.shoots.library.AppContext;
-import cs.shoots.library.databases.AppDatabase;
 import cs.shoots.library.enums.OperationType;
 import cs.shoots.library.enums.UserType;
 import cs.shoots.library.models.interfaces.IUser;
@@ -117,16 +115,12 @@ public abstract class User implements IUser {
     }
 
     @Override
-    public void update() {
-        final AppContext appContext = AppContext.getContext();
-        final AppDatabase appDatabase = appContext.getDatabase();
-        try (PreparedStatement preparedStatement = appDatabase.getConnection().prepareStatement("UPDATE `users` SET `name` = ?, `email` = ? WHERE `id` = ?")) {
+    public void update(Connection connection) throws SQLException {
+        try (PreparedStatement preparedStatement = connection.prepareStatement("UPDATE `users` SET `name` = ?, `email` = ? WHERE `id` = ?")) {
             preparedStatement.setString(1, name);
             preparedStatement.setString(2, email.toLowerCase());
             preparedStatement.setInt(3, id);
             preparedStatement.executeUpdate();
-        } catch (Exception e) {
-            throw new RuntimeException(e);
         }
     }
 

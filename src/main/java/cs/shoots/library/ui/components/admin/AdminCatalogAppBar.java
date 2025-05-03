@@ -10,6 +10,8 @@ import java.awt.*;
 
 public class AdminCatalogAppBar extends AppPanel {
 
+    private JComponent trailing;
+
     @Override
     public void onCreate(AppContext context) {
         final GroupLayout layout = new GroupLayout(this);
@@ -22,19 +24,31 @@ public class AdminCatalogAppBar extends AppPanel {
         textField.setMargin(new Insets(0, 10, 0, 10));
 
         layout.setAutoCreateGaps(true);
-        layout.setVerticalGroup(layout.createParallelGroup()
+        GroupLayout.ParallelGroup parallelGroup = layout.createParallelGroup();
+        layout.setVerticalGroup(parallelGroup
                 .addComponent(back)
                 .addComponent(textField, GroupLayout.Alignment.CENTER, 0, GroupLayout.DEFAULT_SIZE, 40)
         );
 
-        layout.setHorizontalGroup(layout.createSequentialGroup()
+        GroupLayout.SequentialGroup sequentialGroup = layout.createSequentialGroup();
+        layout.setHorizontalGroup(sequentialGroup
                 .addComponent(back)
                 .addGap(100)
                 .addComponent(textField, 0, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGap(200)
         );
 
+        if (trailing != null) {
+            int width = trailing.getPreferredSize().width;
+            sequentialGroup.addComponent(trailing, width, width, width).addGap(24, 24, 24);
+            parallelGroup.addComponent(trailing, GroupLayout.Alignment.CENTER, 0, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE);
+        }
+
         setBorder(new MatteBorder(0, 0, 1, 0, Color.BLACK));
         setLayout(layout);
+    }
+
+    public void setTrailing(JComponent trailing) {
+        this.trailing = trailing;
     }
 }

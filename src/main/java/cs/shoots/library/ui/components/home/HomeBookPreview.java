@@ -1,8 +1,8 @@
 package cs.shoots.library.ui.components.home;
 
 import cs.shoots.library.AppContext;
+import cs.shoots.library.controllers.BookController;
 import cs.shoots.library.controllers.CartController;
-import cs.shoots.library.controllers.HomeController;
 import cs.shoots.library.enums.CartItemType;
 import cs.shoots.library.enums.MetadataType;
 import cs.shoots.library.models.books.Metadata;
@@ -24,9 +24,9 @@ public class HomeBookPreview extends AppPanel {
 
     @Override
     public void onCreate(AppContext context) {
-        final HomeController controller = context.getController("home");
+        final BookController bookController = context.getController("books");
 
-        controller.setOnBookPreviewClick(() -> rebuild(context));
+        bookController.setOnBookPreviewClick(this::updateBookPreview);
 
         final GroupLayout layout = new GroupLayout(this);
 
@@ -94,10 +94,9 @@ public class HomeBookPreview extends AppPanel {
         setLayout(layout);
     }
 
-    @Override
-    public void onRebuild(AppContext context) {
-        final HomeController controller = getController("home");
-        final IBook book = controller.getSelectedBook();
+    private void updateBookPreview() {
+        final BookController bookController = getController("books");
+        final IBook book = bookController.getSelectedBook();
         if (book == null) return;
         setVisible(true);
         labels.get("title").setText(book.getTitle());
@@ -120,8 +119,8 @@ public class HomeBookPreview extends AppPanel {
 
     private void addItem(CartItemType type) {
         final CartController cartController = getController("cart");
-        final HomeController controller = getController("home");
-        final IBook book = controller.getSelectedBook();
+        final BookController bookController = getController("books");
+        final IBook book = bookController.getSelectedBook();
         try {
             cartController.addItem(book, type);
             AppFrame.showInfo("Item added to cart");

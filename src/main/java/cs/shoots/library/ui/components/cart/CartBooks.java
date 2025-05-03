@@ -23,7 +23,6 @@ public class CartBooks extends AppPanel {
 
     @Override
     public void onRebuild(AppContext context) {
-        removeAll();
         addCartItems();
     }
 

@@ -10,16 +10,20 @@ import org.jetbrains.annotations.NotNull;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
 public class BookController extends AppController {
 
+    public static final @NotNull IBook NEW_BOOK = new Book();
     private BookFilter filter = BookFilter.ALL;
     private List<Metadata> genreFilters = new ArrayList<>();
     private Metadata sectionFilter;
     private Runnable updateListener;
+    private IBook selectedBook;
+    private Runnable onBookPreviewClick;
 
     public BookController(AppContext context) {
         super(context);
@@ -58,6 +62,14 @@ public class BookController extends AppController {
         return query.formatted(filter.tableName);
     }
 
+    public void deleteBook(IBook book) throws SQLException {
+        final Connection connection = getConnection();
+        try (PreparedStatement statement = connection.prepareStatement("DELETE FROM `books` WHERE `id` = ?")) {
+            statement.setInt(1, book.getId());
+            statement.executeUpdate();
+        }
+    }
+
     public void setFilter(BookFilter filter) {
         this.filter = filter;
         updateBooks();
@@ -81,5 +93,28 @@ public class BookController extends AppController {
         if (updateListener != null) {
             updateListener.run();
         }
+    }
+
+    public IBook getSelectedBook() {
+        return selectedBook;
+    }
+
+    public void setSelectedBook(@NotNull IBook book) {
+        this.selectedBook = book;
+        if (onBookPreviewClick != null) {
+            onBookPreviewClick.run();
+        }
+    }
+
+    public void setOnBookPreviewClick(Runnable runnable) {
+        onBookPreviewClick = runnable;
+    }
+
+    public void updateBook(IBook book) throws SQLException {
+        book.update(getConnection());
+    }
+
+    public void createBook(IBook book)throws SQLException {
+        book.create(getConnection());
     }
 }
