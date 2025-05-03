@@ -1,7 +1,6 @@
 package cs.shoots.library.utils;
 
 import java.math.BigDecimal;
-import java.math.BigInteger;
 
 public class NumberUtils {
     public static boolean isNaN(String number) {
