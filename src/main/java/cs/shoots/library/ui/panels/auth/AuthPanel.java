@@ -83,19 +83,25 @@ public abstract class AuthPanel extends DividedPanel {
 
     protected void createNormalField(String key, String labelText) {
         final JTextField component = new JTextField();
-        createField(key, labelText, component);
+        createField(key, labelText, component, null);
     }
 
     protected void createPasswordField(String key, String labelText) {
-        final JPasswordField component = new JPasswordField();
-        createField(key, labelText, component);
+        createPasswordField(key, labelText, null);
     }
 
-    protected void createField(String key, String labelText, JTextField component) {
+    protected void createPasswordField(String key, String labelText, Runnable runnable) {
+        final JPasswordField component = new JPasswordField();
+        createField(key, labelText, component, runnable);
+    }
+
+    protected void createField(String key, String labelText, JTextField component, Runnable runnable) {
         final JLabel label = new JLabel(labelText);
         label.setFont(new Font("Segoe UI This", Font.BOLD, 18)); // NOI18N
         label.setHorizontalAlignment(SwingConstants.CENTER);
         fields.put(key.toLowerCase(), component);
+        if (runnable != null)
+            component.addActionListener(e -> runnable.run());
         addComponent(label, GroupLayout.DEFAULT_SIZE, 20);
         addComponent(component, 256, 25);
     }

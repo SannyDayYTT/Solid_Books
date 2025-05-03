@@ -40,7 +40,11 @@ public class AuthController extends AppController {
 
     public void register(@NotNull String name, @NotNull String email, @NotNull String password, @NotNull String confirmPassword) throws IllegalStateException {
         if (email.isEmpty() || password.isEmpty() || name.isEmpty() || confirmPassword.isEmpty()) {
-            throw new IllegalStateException("Email and password cannot be empty");
+            throw new IllegalStateException("Email, name and password cannot be empty");
+        }
+
+        if(!email.matches("^[\\w-.]+@([\\w-]+\\.)+[\\w-]{2,4}$")) {
+            throw new IllegalStateException("Invalid email format");
         }
 
         if (!password.equals(confirmPassword)) {

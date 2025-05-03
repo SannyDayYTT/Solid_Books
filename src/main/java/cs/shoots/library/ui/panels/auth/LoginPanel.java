@@ -9,7 +9,7 @@ public class LoginPanel extends AuthPanel {
     @Override
     public void onCreateMiddle() {
         createNormalField("email", "Email");
-        createPasswordField("password", "Password");
+        createPasswordField("password", "Password", this::login);
         createButton("Login", this::login);
         setFooter("Don't have an account?", "Register", "register");
     }

@@ -1,7 +1,6 @@
 package cs.shoots.library.ui;
 
 import cs.shoots.library.AppContext;
-import cs.shoots.library.controllers.AuthController;
 import cs.shoots.library.enums.UserType;
 import cs.shoots.library.models.users.User;
 import cs.shoots.library.ui.panels.AdminPanel;
@@ -51,8 +50,6 @@ public class MainFrame extends JFrame implements AppFrame {
         setLocationRelativeTo(null);
 
         context.setFrame(this);
-
-        context.<AuthController>getController("auth").login("ssh@alashoor.dev", "ssh1212");
 
         User user = context.getUser();
         if (user != null) {

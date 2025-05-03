@@ -132,16 +132,6 @@ public abstract class User implements IUser {
     }
 
     @Override
-    public boolean isDeleted() {
-        return operationType == OperationType.DELETE;
-    }
-
-    @Override
-    public boolean isCreated() {
-        return operationType == OperationType.CREATE;
-    }
-
-    @Override
     public String toString() {
         return "User{" +
                 "createdAt=" + createdAt +

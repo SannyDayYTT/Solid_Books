@@ -14,7 +14,7 @@ public class RegisterPanel extends AuthPanel {
 
         createPasswordField("password", "Password");
 
-        createPasswordField("confirm", "Confirm Password");
+        createPasswordField("confirm", "Confirm Password", this::register);
 
         createButton("Register", this::register);
 
