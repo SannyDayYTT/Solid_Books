@@ -7,6 +7,7 @@ import cs.shoots.library.models.books.Metadata;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.List;
 import java.util.Map;
 
@@ -49,5 +50,29 @@ public class MetadataController extends AppController {
 
     public Metadata getMetadataByID(MetadataType metadataType, int id) {
         return getMetadata(metadataType).stream().filter(metadata -> metadata.getId() == id).findFirst().orElse(null);
+    }
+
+    public void updateMetadata(String val, Metadata metadata) throws SQLException {
+        metadata.set(val);
+        metadata.update(getConnection());
+    }
+
+    public Metadata createMetadata(MetadataType type, String value) throws SQLException, IllegalStateException {
+        if (hasMetadata(type, value))
+            throw new IllegalStateException("Metadata already exists: " + value);
+        Metadata metadata = new Metadata(type, value);
+        metadata.create(getConnection());
+        metadataMap.get(type).add(metadata);
+        System.out.println("Created metadata: " + value);
+        return metadata;
+    }
+
+    private boolean hasMetadata(MetadataType type, String value) {
+        return getMetadata(type).stream().anyMatch(metadata -> metadata.get().equalsIgnoreCase(value));
+    }
+
+    public void deleteMetadata(Metadata metadata) throws SQLException {
+        metadata.delete(getConnection());
+
     }
 }
