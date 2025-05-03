@@ -21,12 +21,4 @@ public interface IOperations {
         throw new UnsupportedOperationException("Unsupported operation");
     }
 
-    default boolean isDeleted() {
-        throw new UnsupportedOperationException("Unsupported operation");
-    }
-
-    default boolean isCreated() {
-        throw new UnsupportedOperationException("Unsupported operation");
-    }
-
 }

@@ -15,6 +15,8 @@ public class HomeBookCatalog extends AppPanel {
     @Override
     public void onCreate(AppContext context) {
         setLayout(new WrapLayout(FlowLayout.LEADING, AppConstants.BOOK_TILE_WIDTH, AppConstants.BOOK_TILE_HEIGHT));
+        final BookController controller = context.getController("books");
+        controller.setUpdateListener(() -> rebuild(context));
         addBooks(context);
     }
 

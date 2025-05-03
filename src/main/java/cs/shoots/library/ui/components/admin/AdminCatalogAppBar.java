@@ -1,8 +1,10 @@
 package cs.shoots.library.ui.components.admin;
 
 import cs.shoots.library.AppContext;
+import cs.shoots.library.controllers.BookController;
 import cs.shoots.library.ui.components.common.AppIcon;
 import cs.shoots.library.utils.AppPanel;
+import org.jetbrains.annotations.NotNull;
 
 import javax.swing.*;
 import javax.swing.border.MatteBorder;
@@ -20,8 +22,7 @@ public class AdminCatalogAppBar extends AppPanel {
         back.setBorder(BorderFactory.createEmptyBorder(2, 10, 0, 10));
 
 
-        JTextField textField = new JTextField(100);
-        textField.setMargin(new Insets(0, 10, 0, 10));
+        JTextField textField = createTextField();
 
         layout.setAutoCreateGaps(true);
         GroupLayout.ParallelGroup parallelGroup = layout.createParallelGroup();
@@ -50,5 +51,17 @@ public class AdminCatalogAppBar extends AppPanel {
 
     public void setTrailing(JComponent trailing) {
         this.trailing = trailing;
+    }
+
+    private @NotNull JTextField createTextField() {
+        JTextField textField = new JTextField(100);
+        textField.addActionListener(e -> {
+            String searchText = textField.getText();
+            BookController books = getController("books");
+            books.setSearchQuery(searchText);
+            books.updateBooks();
+        });
+        textField.setMargin(new Insets(0, 10, 0, 10));
+        return textField;
     }
 }

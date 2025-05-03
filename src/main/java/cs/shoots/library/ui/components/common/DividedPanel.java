@@ -61,8 +61,8 @@ public class DividedPanel extends AppPanel {
                 splitPanel.add(dividedElement.panel, constraint);
                 constraint.gridx++;
             }
-
-            splitPanel.setBorder(new MatteBorder(1, 0, 0, 0, Color.BLACK));
+            if (appBar != null || navigationPanel != null)
+                splitPanel.setBorder(new MatteBorder(1, 0, 0, 0, Color.BLACK));
             splitPanel.setOpaque(false);
             horizontalParallel.addComponent(splitPanel, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE);
             verticalSequential.addComponent(splitPanel, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE);

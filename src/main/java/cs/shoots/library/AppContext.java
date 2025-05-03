@@ -97,4 +97,9 @@ public class AppContext {
     public void setUser(User user) {
         this.user = user;
     }
+
+    public void logout() {
+        this.user = null;
+        appFrame.switchPanel("login");
+    }
 }

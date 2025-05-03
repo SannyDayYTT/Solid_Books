@@ -1,7 +1,6 @@
 package cs.shoots.library.ui.components.admin;
 
 import cs.shoots.library.AppContext;
-import cs.shoots.library.controllers.AdminController;
 import cs.shoots.library.controllers.BookController;
 import cs.shoots.library.models.interfaces.IBook;
 import cs.shoots.library.ui.components.BookTile;
@@ -16,8 +15,8 @@ public class AdminBookCatalog extends AppPanel {
     @Override
     public void onCreate(AppContext context) {
         setLayout(new WrapLayout(FlowLayout.LEADING, AppConstants.BOOK_TILE_WIDTH, AppConstants.BOOK_TILE_HEIGHT));
-        final AdminController adminController = getController("admin");
-        adminController.setOnBookRefreshClick(() -> rebuild(context));
+        final BookController controller = context.getController("books");
+        controller.setUpdateListener(() -> rebuild(context));
         addBooks(context);
 
     }
@@ -28,7 +27,6 @@ public class AdminBookCatalog extends AppPanel {
     }
 
     private void addBooks(AppContext context) {
-        System.out.println("Rebuilding book catalog");
         final BookController controller = context.getController("books");
         for (IBook book : controller.getBooks()) {
             add(new BookTile(book, book1 -> {

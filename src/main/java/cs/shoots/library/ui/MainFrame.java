@@ -52,7 +52,7 @@ public class MainFrame extends JFrame implements AppFrame {
 
         context.setFrame(this);
 
-        context.<AuthController>getController("auth").login("saleh@alashoor.dev", "ssh1212");
+        context.<AuthController>getController("auth").login("ssh@alashoor.dev", "ssh1212");
 
         User user = context.getUser();
         if (user != null) {
@@ -61,7 +61,7 @@ public class MainFrame extends JFrame implements AppFrame {
                 switchPanel("admin");
             } else {
                 // Set the screen to payment panel
-                switchPanel("user");
+                switchPanel("home");
             }
             return;
         }
@@ -82,8 +82,8 @@ public class MainFrame extends JFrame implements AppFrame {
             currentPanel.onDestroy(context);
             remove(currentPanel);
         }
-        panel.onCreate(context);
         currentPanel = panel;
+        panel.onCreate(context);
         add(currentPanel, BorderLayout.CENTER);
         revalidate();
         repaint();

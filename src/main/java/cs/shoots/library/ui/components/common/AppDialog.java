@@ -68,11 +68,6 @@ public class AppDialog<T> extends JDialog {
         showDialog(title, items, null, singleSelection, itemBuilder, itemAction);
     }
 
-    public static void showDialog(String title, List<String> items, boolean singleSelection, DialogItemAction<String> itemAction) {
-        AppDialog<String> dialog = new AppDialog<>(title, items, singleSelection, item -> item, itemAction);
-        dialog.setVisible(true);
-    }
-
     public interface DialogItemBuilder<T> {
         String buildTitle(T item);
     }

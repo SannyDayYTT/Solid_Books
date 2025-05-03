@@ -20,6 +20,7 @@ public class BookController extends AppController {
     public static final @NotNull IBook NEW_BOOK = new Book();
     private BookFilter filter = BookFilter.ALL;
     private List<Metadata> genreFilters = new ArrayList<>();
+    private String searchQuery = "";
     private Metadata sectionFilter;
     private Runnable updateListener;
     private IBook selectedBook;
@@ -46,20 +47,23 @@ public class BookController extends AppController {
         return books;
     }
 
+    public void setSearchQuery(String searchQuery) {
+        this.searchQuery = searchQuery;
+    }
+
     private @NotNull String buildQuery() {
-        String query = "SELECT * FROM `%s`".formatted(filter.tableName);
+        String query = "SELECT * FROM `%s` WHERE `title` LIKE '%%%s%%'".formatted(filter.tableName, searchQuery);
         if (filter == BookFilter.ALL) {
             if (sectionFilter != null) {
-                query = "SELECT * FROM `%s` WHERE `section_id` = %s".formatted(filter.tableName, sectionFilter.getId());
+                query = ("SELECT * FROM `%s` WHERE `section_id` = %s AND `title` LIKE '%%%s%%'").formatted(filter.tableName, sectionFilter.getId(), searchQuery);
             }
 
             if (genreFilters != null && !genreFilters.isEmpty()) {
                 final String genres = genreFilters.stream().map(metadata -> String.valueOf(metadata.getId())).collect(Collectors.joining(","));
-                query = "SELECT * FROM `books` LEFT JOIN `book_genres` ON `books`.id = `book_genres`.`book_id` WHERE `book_genres`.`genre_id` IN (%s)".formatted(genres);
+                query = "SELECT * FROM `books` LEFT JOIN `book_genres` ON `books`.id = `book_genres`.`book_id` WHERE `book_genres`.`genre_id` IN (%s) AND `title` LIKE '%%%s%%'".formatted(genres, searchQuery);
             }
         }
-
-        return query.formatted(filter.tableName);
+        return query;
     }
 
     public void deleteBook(IBook book) throws SQLException {

@@ -118,7 +118,6 @@ public class AdminBookPreview extends AppPanel {
     private void createBook() {
         if (bookAssertions()) return;
         final BookController bookController = getController("books");
-        final AdminController adminController = getController("admin");
         try {
             selectedBook.setTitle(getTextField("title").getText());
             selectedBook.setEdition(getTextField("edition").getText());
@@ -126,7 +125,7 @@ public class AdminBookPreview extends AppPanel {
             selectedBook.setQuantity(Integer.parseInt(getTextField("quantity").getText()));
             selectedBook.setPages(Integer.parseInt(getTextField("pages").getText()));
             bookController.createBook(selectedBook);
-            adminController.refreshBooks();
+            bookController.updateBooks();
             updateBookPreview();
             AppFrame.showSuccess("Book created successfully");
         } catch (NumberFormatException e) {
@@ -137,13 +136,11 @@ public class AdminBookPreview extends AppPanel {
             AppFrame.showError("Unable to update book: " + e.getMessage());
         }
 
-
     }
 
     private void updateBook() {
         if (bookAssertions()) return;
         final BookController bookController = getController("books");
-        final AdminController adminController = getController("admin");
         try {
             selectedBook.setTitle(getTextField("title").getText());
             selectedBook.setEdition(getTextField("edition").getText());
@@ -151,7 +148,7 @@ public class AdminBookPreview extends AppPanel {
             selectedBook.setQuantity(Integer.parseInt(getTextField("quantity").getText()));
             selectedBook.setPages(Integer.parseInt(getTextField("pages").getText()));
             bookController.updateBook(selectedBook);
-            adminController.refreshBooks();
+            bookController.updateBooks();
             AppFrame.showSuccess("Book updated successfully");
         } catch (NumberFormatException e) {
             AppFrame.showError("Invalid price/quantity/pages: " + e.getMessage());

@@ -36,10 +36,6 @@ public abstract class AppPanel extends JPanel {
         return AppContext.getContext();
     }
 
-    public Image getBackgroundImage() {
-        return backgroundImage;
-    }
-
     public void setBackgroundImage(Image image) {
         this.backgroundImage = image;
     }
