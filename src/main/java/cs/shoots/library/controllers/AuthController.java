@@ -44,7 +44,7 @@ public class AuthController extends AppController {
             throw new IllegalStateException("Email, name and password cannot be empty");
         }
 
-        if(!email.matches("^[\\w-.]+@([\\w-]+\\.)+[\\w-]{2,4}$")) {
+        if (!email.matches("^[\\w-.]+@([\\w-]+\\.)+[\\w-]{2,4}$")) {
             throw new IllegalStateException("Invalid email format");
         }
 

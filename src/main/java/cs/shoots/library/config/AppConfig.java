@@ -28,10 +28,6 @@ public class AppConfig {
 
 
         System.out.println(data);
-
-//        if (inputStream == null) return;
-//        data = yaml.load(inputStream);
-//        inputStream.close();
     }
 
     private boolean writeFile(File configurationFile) {

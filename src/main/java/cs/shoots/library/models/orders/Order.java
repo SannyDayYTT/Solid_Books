@@ -12,7 +12,6 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 public class Order implements IOperations {
@@ -32,7 +31,7 @@ public class Order implements IOperations {
         double total = 0;
         for (CartItem item : items) {
             if (item.type() == CartItemType.RENT) {
-                order.books.add(new RentedBook(order, item.book(), new Date(System.currentTimeMillis() + TimeUnit.DAYS.toMillis(7))));
+                order.books.add(new RentedBook(order, item.book()));
             } else if (item.type() == CartItemType.BUY) {
                 double price = item.book().getPrice();
                 total += price;

@@ -1,0 +1,37 @@
+package cs.shoots.library.view.panels.cart;
+
+import cs.shoots.library.AppContext;
+import cs.shoots.library.controllers.CartController;
+import cs.shoots.library.view.components.cart.CartBooks;
+import cs.shoots.library.view.components.cart.CartFooter;
+import cs.shoots.library.view.components.common.DividedPanel;
+import cs.shoots.library.view.components.common.NormalAppBar;
+
+import javax.swing.*;
+
+public class CartPanel extends DividedPanel {
+    @Override
+    public void onCreate(AppContext context) {
+        NormalAppBar navigationPanel = new NormalAppBar();
+
+        navigationPanel.setTitle("Cart");
+        navigationPanel.setBackListener(() -> {
+            context.switchPanel("home");
+        });
+
+        setNavigationPanel(navigationPanel);
+        CartBooks view = new CartBooks();
+        view.onCreate(context);
+        JScrollPane panel = new JScrollPane(view);
+        panel.getVerticalScrollBar().setUnitIncrement(100);
+        addDividedElement(panel, 10);
+        setFooter(new CartFooter());
+        super.onCreate(context);
+    }
+
+    @Override
+    public void onDestroy(AppContext context) {
+        CartController controller = getController("cart");
+        controller.clearUpdateCallbacks();
+    }
+}

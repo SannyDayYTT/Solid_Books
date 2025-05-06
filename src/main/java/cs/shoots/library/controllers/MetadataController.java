@@ -73,6 +73,5 @@ public class MetadataController extends AppController {
 
     public void deleteMetadata(Metadata metadata) throws SQLException {
         metadata.delete(getConnection());
-
     }
 }

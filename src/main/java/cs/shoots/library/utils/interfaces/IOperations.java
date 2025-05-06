@@ -5,11 +5,11 @@ import java.sql.SQLException;
 
 public interface IOperations {
 
-    default void read(Connection connection) throws SQLException {
+    default void create(Connection connection) throws SQLException {
         throw new UnsupportedOperationException("Unsupported operation");
     }
 
-    default void create(Connection connection) throws SQLException {
+    default void read(Connection connection) throws SQLException {
         throw new UnsupportedOperationException("Unsupported operation");
     }
 

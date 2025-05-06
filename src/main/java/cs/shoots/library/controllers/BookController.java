@@ -67,11 +67,7 @@ public class BookController extends AppController {
     }
 
     public void deleteBook(IBook book) throws SQLException {
-        final Connection connection = getConnection();
-        try (PreparedStatement statement = connection.prepareStatement("DELETE FROM `books` WHERE `id` = ?")) {
-            statement.setInt(1, book.getId());
-            statement.executeUpdate();
-        }
+        book.delete(getConnection());
     }
 
     public void setFilter(BookFilter filter) {

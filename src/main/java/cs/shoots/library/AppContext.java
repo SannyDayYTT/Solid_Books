@@ -19,8 +19,9 @@ public class AppContext {
 
     // Application database
     private final AppDatabase appDatabase = new AppDatabase(this);
+
+    // Controllers
     private final Map<String, AppController> controllers = Map.of(
-            "main", new MainController(this),
             "books", new BookController(this),
             "metadata", new MetadataController(this),
             "auth", new AuthController(this),

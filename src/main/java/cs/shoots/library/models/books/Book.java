@@ -263,4 +263,12 @@ public class Book implements IBook {
             metadataList.removeIf(bookMetadata -> bookMetadata.getOperation() == OperationType.DELETED);
         }
     }
+
+    @Override
+    public void delete(Connection connection) throws SQLException {
+        try (PreparedStatement statement = connection.prepareStatement("DELETE FROM `books` WHERE `id` = ?")) {
+            statement.setInt(1, id);
+            statement.executeUpdate();
+        }
+    }
 }

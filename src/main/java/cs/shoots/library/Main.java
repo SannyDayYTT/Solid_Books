@@ -1,6 +1,6 @@
 package cs.shoots.library;
 
-import cs.shoots.library.ui.MainFrame;
+import cs.shoots.library.view.MainFrame;
 import org.jetbrains.annotations.NotNull;
 
 import javax.swing.*;
